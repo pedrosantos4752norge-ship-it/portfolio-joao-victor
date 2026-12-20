@@ -29,7 +29,7 @@ if(courseList)courseList.innerHTML=(Array.isArray(d.courses)?d.courses:[]).map((
 const plans=byId("course-plans");
 if(plans)plans.innerHTML=(Array.isArray(d.plans)?d.plans:[]).map((p,i)=>`<article class="plan-card ${i===1?"plan-featured":""}"><span class="plan-label">${i===1?"MAIS AULAS":"PLANO DE AULAS"}</span><h3>${safeText(p[0])}</h3><strong>${safeText(p[2])}</strong><p>${safeText(p[1])}</p><small>${safeText(p[3])}</small><a class="btn ghost plan-select" href="${request("plano",p[0])}">Consultar este plano</a></article>`).join("");
 const year=byId("year");if(year)year.textContent=new Date().getFullYear();
-document.documentElement.classList.add("reveal-ready");
+document.documentElement.classList.remove("reveal-ready");
 const revealTargets=document.querySelectorAll("main > section:not(.hero),.trust-strip,.section-head,.service-card,.price-card,.course-item,.class-card,.plan-card,.showcase-card,.steps > div,.robot-message,.contact-links,.footer-main > *, .footer-bottom > *");
 revealTargets.forEach((el,i)=>{el.classList.add("reveal");el.dataset.revealDelay=String(i%5)});
 if("IntersectionObserver"in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("is-visible");observer.unobserve(entry.target)}}),{threshold:.08,rootMargin:"0px 0px -25px 0px"});revealTargets.forEach(el=>observer.observe(el))}else revealTargets.forEach(el=>el.classList.add("is-visible"));
