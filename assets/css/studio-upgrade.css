@@ -390,3 +390,18 @@ html.reveal-ready .reveal.is-visible{opacity:1;visibility:visible;transform:tran
 @keyframes mascotGlow{from{opacity:.55;scale:.92}to{opacity:1;scale:1.08}}
 @media(max-width:420px){#service-grid .service-card{padding:13px 11px}#service-grid .service-card p{font-size:10px;min-height:2.9em}#service-grid .service-card .service-price{font-size:9px;padding:6px 7px}#service-grid .service-card .mini-link{font-size:10px;padding:7px 8px}}
 @media(prefers-reduced-motion:reduce){.robot-room .room-robot,.robot-room .mini-body,.robot-room .mini-head,.robot-room .mini-arm-left,.robot-room .mini-arm-right,.robot-room .mini-leg-left,.robot-room .mini-leg-right,.robot-room .mini-antenna:after,.robot-room .room-robot:after,.robot-room .robot-glow{animation:none!important}}
+
+
+/* Catálogo estratégico: visão rápida por áreas, catálogo detalhado sob demanda. */
+#service-grid{align-items:stretch;}
+#service-grid .service-category{min-height:205px;padding:21px;display:flex;flex-direction:column;align-items:flex-start;}
+#service-grid .service-category h3{font-size:16px;margin:12px 0 7px;}
+#service-grid .service-category p{font-size:12px;line-height:1.5;min-height:3em;max-width:32ch;}
+#service-grid .service-category .service-price{margin-top:auto;padding-top:15px;font-weight:700;color:#d8c8ff;}
+#service-grid .service-category .mini-link{margin-top:11px;}
+.service-catalog-action{display:flex;justify-content:center;margin:22px 0 4px;}
+.service-catalog-action .btn{min-width:210px;cursor:pointer;}
+.service-empty{grid-column:1/-1;text-align:center;color:#bdb6cc;padding:30px 12px;}
+.robot-finale{margin-top:clamp(28px,5vw,58px)!important;padding-top:clamp(28px,4vw,48px)!important;border-top:1px solid #9c7be833;position:relative;}
+.robot-finale:before{content:"";position:absolute;top:0;left:50%;width:min(76px,18vw);height:2px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,#a78bfa,transparent);box-shadow:0 0 16px #9b78ef66;}
+@media(max-width:600px){#service-grid .service-category{min-height:185px;padding:16px 13px}#service-grid .service-category h3{font-size:14px}#service-grid .service-category p{font-size:10px;min-height:3em}#service-grid .service-category .service-price{font-size:10px}}
