@@ -169,3 +169,26 @@ h1,h2,h3,p{overflow-wrap:break-word}
  .whatsapp-float{right:12px;bottom:12px}
 }
 @media(prefers-reduced-motion:reduce){.panda-watermark{animation:none!important}}
+
+
+/* Correção definitiva da Academia DEV e dos links de inscrição */
+.course-list{align-items:stretch}
+.course-item{position:relative;min-width:0;min-height:190px;gap:13px;background:linear-gradient(145deg,#1c1830 0%,#11101c 72%);border:1px solid #a78bfa35;box-shadow:0 12px 30px #0002}
+.course-item>div{min-width:0;flex:1}
+.course-item h3{font-size:14px;line-height:1.35;color:#f4efff}
+.course-item p{font-size:11px;line-height:1.65;color:#c0bacf}
+.course-item small{font-size:9px;line-height:1.5;color:#bca6f5}
+.course-price{font:700 17px var(--display);color:#d0b7ff;margin:10px 0 4px}
+.course-select{display:inline-flex!important;align-items:center;justify-content:center;gap:8px;max-width:100%;width:auto;margin-top:9px;padding:10px 13px;border:1px solid #a98aff88;border-radius:9px;background:linear-gradient(110deg,#7547c933,#4168c933);color:#f1eaff!important;font:700 11px/1.35 var(--font)!important;white-space:normal;cursor:pointer;text-decoration:none!important;box-shadow:0 5px 18px #0003}
+.course-select:hover,.course-select:focus-visible{background:linear-gradient(110deg,#8050ed,#4a76f4);border-color:#c7adff;transform:translateY(-2px);outline:2px solid #a98aff55;outline-offset:2px}
+.course-select:active{transform:translateY(0) scale(.98)}
+.course-no{flex:0 0 28px;padding-top:2px}
+.course-plan-grid .plan-card{min-width:0}
+.plan-card .btn{color:#fff!important}
+.booking-heading{scroll-margin-top:100px}
+@media(max-width:650px){
+ .course-list{grid-template-columns:1fr}
+ .course-item{min-height:0;padding:17px}
+ .course-select{width:100%;min-height:42px}
+}
+@media(prefers-reduced-motion:reduce){.course-item,.course-select{transition:none!important}}
