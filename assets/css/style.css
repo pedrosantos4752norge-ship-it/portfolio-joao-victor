@@ -78,3 +78,28 @@
 .reveal-ready .reveal.is-visible{opacity:1;transform:translateY(0)}
 @media(max-width:700px){.showcase-grid{grid-template-columns:1fr}.showcase-art{height:175px}.robot-finale{grid-template-columns:1fr;padding:65px 22px 35px;gap:0;text-align:center}.robot-message p{margin-inline:auto}.robot-stage{height:270px}.robot-caption{right:50%;transform:translateX(50%)}.robot-message .btn{margin:auto}.hero-art{animation:none}.code-window{animation:windowDrift 6s ease-in-out infinite}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal-ready .reveal{opacity:1;transform:none}}
+
+/* Animações em todas as áreas durante a navegação */
+main>section:not(.hero),.trust-strip{position:relative}
+main>section:not(.hero):not(.robot-finale){isolation:isolate}
+main>section:not(.hero):not(.robot-finale)::after{content:"";position:absolute;z-index:-1;pointer-events:none;width:240px;height:240px;right:-110px;top:12%;border-radius:50%;background:radial-gradient(circle,#8e65ff13,transparent 68%);animation:sectionAura 9s ease-in-out infinite alternate}
+@keyframes sectionAura{from{transform:translate3d(0,-15px,0) scale(.85);opacity:.45}to{transform:translate3d(-35px,35px,0) scale(1.2);opacity:1}}
+.reveal-ready .reveal{opacity:0;transform:translate3d(0,28px,0) scale(.985);filter:blur(3px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1),filter .7s ease}
+.reveal-ready .reveal.is-visible{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}
+.reveal-ready .reveal[data-reveal-delay="1"]{transition-delay:.08s}
+.reveal-ready .reveal[data-reveal-delay="2"]{transition-delay:.16s}
+.reveal-ready .reveal[data-reveal-delay="3"]{transition-delay:.24s}
+.reveal-ready .reveal[data-reveal-delay="4"]{transition-delay:.32s}
+.section-head h2 span,.academy h2 span,.process-section h2 span,.quote-section h2 span,.contact-bar h2 span{background-size:200% auto;animation:gradientFlow 7s linear infinite}
+@keyframes gradientFlow{to{background-position:200% center}}
+.service-card,.price-card,.course-item,.class-card,.showcase-card,.steps>div{will-change:transform}
+.service-card:hover .card-icon,.class-card:hover .card-icon{display:inline-block;animation:iconNudge .55s ease}
+@keyframes iconNudge{0%,100%{transform:rotate(0)}30%{transform:rotate(-12deg) scale(1.12)}65%{transform:rotate(10deg)}}
+.discount-number{animation:discountFloat 4s ease-in-out infinite}
+@keyframes discountFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.trust-strip b{display:inline-block;animation:trustSpin 8s linear infinite}
+@keyframes trustSpin{to{transform:rotate(360deg)}}
+.contact-links a:hover{transform:translateY(-4px);border-color:#a17aff}
+.footer-main nav a{transition:color .2s ease,transform .2s ease}
+.footer-main nav a:hover{transform:translateY(-2px)}
+@media(prefers-reduced-motion:reduce){main>section:not(.hero):not(.robot-finale)::after,.discount-number,.trust-strip b{animation:none!important}.reveal-ready .reveal{opacity:1;transform:none;filter:none;transition:none}}
