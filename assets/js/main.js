@@ -17,7 +17,7 @@ document.querySelectorAll(".course-select").forEach(b=>b.addEventListener("click
 document.querySelectorAll(".plan-select").forEach(b=>b.addEventListener("click",()=>{planSelect.value=b.dataset.plan;document.querySelector("#booking").scrollIntoView({behavior:"smooth",block:"center"})}));
 const dateInput=document.querySelector('[name="class-date"]');
 if(dateInput){const today=new Date();dateInput.min=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);}
-document.querySelector("#booking").addEventListener("submit",e=>{
+document.querySelector("#booking-form").addEventListener("submit",e=>{
  e.preventDefault();const f=new FormData(e.currentTarget);
  const msg=["Olá! Gostaria de solicitar uma aula/inscrição no Studio Digital.","","Nome: "+f.get("student"),"Curso: "+f.get("course"),"Plano: "+f.get("plan"),"Modalidade: "+f.get("mode"),"Data desejada: "+f.get("class-date"),"Horário desejado: "+f.get("class-time"),"Contato: "+f.get("contact"),"Observações: "+(f.get("notes")||"Nenhuma"),"","Por favor, confirme se há disponibilidade para esta turma."].join("\n");
  window.open("https://wa.me/5566992663303?text="+encodeURIComponent(msg),"_blank","noopener");
