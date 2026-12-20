@@ -22,3 +22,6 @@ O projeto é estático e pode ser publicado pelo GitHub Pages usando a branch `m
 
 ## Observação sobre valores
 Os preços são valores iniciais sugeridos para escopos enxutos e devem ser confirmados antes de cada contratação. Aulas em grupo dependem de turma e horário disponíveis. As ilustrações do portfólio são conceitos demonstrativos, não trabalhos de clientes.
+
+
+Última atualização visual: Studio Digital com mascote panda e ilustrações demonstrativas. O deploy automático utiliza o workflow de Pages já existente no repositório.
