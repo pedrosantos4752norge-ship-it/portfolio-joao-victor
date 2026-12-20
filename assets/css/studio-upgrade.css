@@ -784,3 +784,54 @@ html.reveal-ready .reveal.is-visible{opacity:1;visibility:visible;transform:tran
 @media(max-width:850px){.certificates-section .certificate-grid{grid-template-columns:1fr}}
 @media(max-width:560px){.certificate-paper{min-height:480px;padding:23px 18px 15px}.certificate-paper h3{font-size:21px}.certificate-description{font-size:11px}.certificate-recipient{font-size:19px}.certificate-bottom{grid-template-columns:1fr 48px 1fr;gap:5px}.certificate-seal{width:46px;height:46px}.certificate-date{font-size:9px}.certificate-sign small{font-size:8px}.signature-script{font-size:26px}}
 @media(prefers-reduced-motion:reduce){.certificates-section .certificate-card{transition:none}}
+
+/* Atualização de experiência: hero, serviços, certificados e perguntas frequentes */
+.hero{position:relative}
+.hero-copy{position:relative;z-index:2}
+.hero .eyebrow{color:#d8c7ff;text-shadow:0 0 18px #a879ff55}
+.hero h1{text-wrap:balance;letter-spacing:-.055em}
+.hero .lead{max-width:610px;font-size:clamp(15px,1.55vw,18px);line-height:1.85;color:#c9c3d7}
+.hero-proofline{display:flex;align-items:center;gap:9px;margin-top:24px;color:#9d94b5;font-size:9px;font-weight:800;letter-spacing:.13em}
+.proof-dot{width:7px;height:7px;border-radius:50%;background:#70e7b1;box-shadow:0 0 13px #70e7b1;animation:proofPulse 1.8s ease-in-out infinite}
+@keyframes proofPulse{50%{opacity:.45;transform:scale(.75)}}
+.service-card{display:flex;flex-direction:column;min-height:260px;padding:24px;border:1px solid #a78bfa2e;background:linear-gradient(150deg,#1b172b,#100e1a 75%);transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease}
+.service-card:hover{transform:translateY(-6px);border-color:#a98aff88;box-shadow:0 22px 48px #0006,0 0 28px #9b6cff20}
+.service-card-kicker{display:block;margin-bottom:13px;color:#9c8dbd;font-size:9px;font-weight:800;letter-spacing:.14em}
+.service-card .card-icon{box-shadow:0 0 24px #9b6cff22}
+.service-card h3{margin-top:12px;line-height:1.25}
+.service-card p{color:#b9b2ca;line-height:1.75}
+.service-card-bottom{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:17px}
+.service-card .service-price{margin:0}
+.service-card .mini-link{display:inline-flex;align-items:center;gap:7px;color:#e0d1ff;font-weight:800;text-decoration:none}
+.service-card .mini-link b{color:#73dce9;transition:transform .2s}
+.service-card .mini-link:hover b{transform:translate(3px,-3px)}
+.certificate-expand{display:block;width:100%;margin-top:14px;padding:11px 14px;border:1px solid #b99a5e88;border-radius:9px;background:#b99a5e14;color:#f2dfb8;font:700 11px 'DM Sans',sans-serif;cursor:pointer;transition:background .2s,transform .2s}
+.certificate-expand:hover{background:#b99a5e2b;transform:translateY(-2px)}
+.certificate-dialog{position:fixed;inset:0;max-width:min(920px,94vw);max-height:92vh;padding:24px;border:1px solid #b99a5e;border-radius:18px;background:linear-gradient(145deg,#211a31,#0e0c18);color:#fff;box-shadow:0 30px 100px #000b;overflow:auto}
+.certificate-dialog::backdrop{background:#05040bd9;backdrop-filter:blur(8px)}
+.certificate-dialog-content{max-width:760px;margin:25px auto 0}
+.certificate-dialog .certificate-paper{min-height:620px;padding:42px 48px 26px}
+.certificate-dialog .certificate-paper h3{font-size:clamp(24px,4vw,38px)}
+.certificate-dialog .certificate-description{font-size:15px;max-width:48ch}
+.certificate-dialog .certificate-recipient{font-size:clamp(24px,4vw,34px)}
+.certificate-dialog .certificate-date{font-size:12px}
+.certificate-dialog .certificate-seal{width:68px;height:68px}
+.certificate-dialog .signature-script{font-size:36px}
+.certificate-close{position:sticky;top:0;float:right;z-index:2;width:42px;height:42px;border:1px solid #ffffff35;border-radius:50%;background:#211936;color:#fff;font-size:26px;cursor:pointer}
+.faq-section{position:relative}
+.faq-layout{display:grid;grid-template-columns:minmax(230px,.72fr) minmax(0,1.5fr);gap:clamp(24px,5vw,64px);align-items:start;margin-top:30px}
+.faq-intro{position:sticky;top:110px;padding:26px;border:1px solid #a78bfa38;border-radius:18px;background:radial-gradient(circle at 100% 0,#9c69ff20,transparent 42%),#151222}
+.faq-orbit{display:grid;place-items:center;width:54px;height:54px;border:1px solid #b99aff88;border-radius:50%;color:#d8c5ff;font:700 30px 'Space Grotesk',sans-serif;box-shadow:0 0 28px #9c69ff2b}
+.faq-intro h3{margin:20px 0 9px;font:700 21px 'Space Grotesk',sans-serif}
+.faq-intro p{margin:0 0 20px;color:#b8b1c8;font-size:13px;line-height:1.8}
+.faq-intro .btn{font-size:12px}
+.faq-list{display:grid;gap:10px}
+.faq-item{border:1px solid #ffffff19;border-radius:13px;background:linear-gradient(145deg,#191629,#100e19);overflow:hidden;transition:border-color .2s,background .2s}
+.faq-item[open]{border-color:#a78bfa77;background:linear-gradient(145deg,#211a35,#11101b)}
+.faq-item summary{position:relative;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:19px 20px;list-style:none;color:#f0ebfb;font-weight:700;font-size:13px;cursor:pointer}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary:after{content:"+";flex:0 0 25px;display:grid;place-items:center;width:25px;height:25px;border:1px solid #a78bfa55;border-radius:50%;color:#c9b4ff;font-size:19px;transition:transform .2s,background .2s}
+.faq-item[open] summary:after{content:"−";transform:rotate(180deg);background:#9b6cff22}
+.faq-item p{margin:0;padding:0 20px 19px;color:#bcb5cd;font-size:13px;line-height:1.8}
+@media(max-width:760px){.faq-layout{grid-template-columns:1fr}.faq-intro{position:relative;top:auto}.hero-proofline{font-size:8px;letter-spacing:.09em}.certificate-dialog{padding:14px}.certificate-dialog .certificate-paper{min-height:510px;padding:27px 20px 18px}.certificate-dialog .certificate-description{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.proof-dot{animation:none}.service-card,.certificate-expand{transition:none}.service-card:hover,.certificate-expand:hover{transform:none}}
