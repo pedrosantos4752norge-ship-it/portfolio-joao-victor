@@ -214,3 +214,16 @@ body{overflow-x:clip}
 .click-fireworks{contain:strict}
 @media(max-width:760px){.hero-art .code-window{animation:none}.motion-in{animation-duration:.5s}}
 @media(prefers-reduced-motion:reduce){html,:root{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.motion-in{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}}
+
+
+/* ADM, identidade e robô do Studio Digital */
+.nav .nav-admin{border:1px solid #a98aff88;border-radius:9px;padding:8px 12px;color:#e4d5ff;background:linear-gradient(110deg,#8c5be522,#4d80e522);font-weight:700}
+.nav .nav-admin:hover{background:linear-gradient(110deg,#8c5be555,#4d80e555);box-shadow:0 0 22px #9b70ff33}
+.robot .arm-right{transform-origin:top center;animation:robotTyping .72s ease-in-out infinite alternate}
+.robot .arm-left{transform-origin:top center;animation:robotTyping .9s ease-in-out infinite alternate-reverse}
+.robot-panel i{animation:robotCursor .8s steps(2,end) infinite}
+.robot-caption span{animation:robotBlink 1s steps(2,end) infinite}
+@keyframes robotTyping{from{transform:rotate(-7deg)}to{transform:rotate(13deg)}}
+@keyframes robotCursor{50%{opacity:.15}}
+@keyframes robotBlink{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){.robot .arm-right,.robot .arm-left,.robot-panel i,.robot-caption span{animation:none!important}}
