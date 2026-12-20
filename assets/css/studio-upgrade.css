@@ -55,3 +55,69 @@ body{background:radial-gradient(ellipse at 80% -10%,#26133f 0,transparent 34%),r
 @media(max-width:900px){.pricing-note{margin:0 18px;padding:32px 28px;grid-template-columns:1fr}.panda-stamp{right:0;bottom:-12px}}
 @media(max-width:650px){.hero{padding-bottom:100px}.panda-stamp{right:4px;bottom:-78px}.pricing-note{padding:25px 21px;margin:0 15px}.hero:before{width:85vw;height:85vw;top:8%}.brand{font-size:11px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal-ready .reveal{opacity:1;transform:none}}
+
+
+/* Layout correction: keep every heading and mascot in its own visual lane. */
+:root{scroll-padding-top:100px}
+html,body{max-width:100%;overflow-x:hidden}
+body{line-height:1.65}
+h1,h2,h3,p{overflow-wrap:break-word}
+.hero{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,52px);padding-top:clamp(72px,9vw,112px);padding-bottom:clamp(82px,10vw,120px)}
+.hero-copy,.hero-art{min-width:0}
+.hero h1{max-width:650px;font-size:clamp(2.8rem,6.1vw,5rem);line-height:1.08;letter-spacing:-.055em;text-wrap:balance}
+.hero .lead{max-width:58ch;line-height:1.8}
+.hero-art{isolation:isolate;overflow:visible}
+.hero-art .code-window{z-index:2;max-width:100%}
+.hero-art .orb{z-index:0;pointer-events:none}
+.hero-art:after{content:"TECNOLOGIA  •  CRIATIVIDADE  •  EVOLUÇÃO";position:absolute;z-index:0;left:0;right:0;bottom:5px;text-align:center;white-space:nowrap;font:700 clamp(8px,.9vw,11px) var(--font);letter-spacing:.19em;color:#d8c8ff;opacity:.22;pointer-events:none}
+.panda-watermark{position:absolute;z-index:0;width:clamp(145px,19vw,235px);height:clamp(145px,19vw,235px);left:50%;bottom:26px;transform:translateX(-50%);opacity:.13;pointer-events:none;filter:drop-shadow(0 0 28px #a98aff55)}
+.panda-watermark img{width:100%;height:100%;object-fit:contain}
+.panda-stamp{position:relative;inset:auto;display:inline-flex;vertical-align:top;align-items:center;gap:11px;width:max-content;max-width:100%;margin:24px 0 0;padding:8px 15px 8px 8px;border:1px solid #a98aff55;border-radius:999px;background:#171326eF;box-shadow:0 10px 28px #0005;animation:pandaFloat 4.5s ease-in-out infinite}
+.panda-stamp img{flex:0 0 44px;width:44px;height:44px;object-fit:contain}
+.panda-stamp span{max-width:220px;font-size:9px;line-height:1.45;letter-spacing:.12em;color:#e0d4ff;font-weight:700;white-space:normal}
+.section-head{min-width:0}
+.section-head h2,.academy h2,.process-section h2,.quote-section h2,.contact-bar h2{line-height:1.13;letter-spacing:-.045em;text-wrap:balance}
+.section-head>p{line-height:1.8}
+.service-card,.price-card,.course-item,.class-card,.showcase-card,.plan-card{min-width:0}
+.service-card h3,.price-card h3,.course-item h3,.class-card h3,.showcase-copy h3{line-height:1.3;overflow-wrap:anywhere}
+.service-card p,.price-card p,.course-item p,.class-card p,.showcase-copy p{line-height:1.7}
+.booking-form{scroll-margin-top:110px}
+.booking-heading{scroll-margin-top:110px}
+.contact-bar{min-width:0}
+.brand-slogan{max-width:48ch;line-height:1.7}
+@media(max-width:900px){
+ .hero{grid-template-columns:minmax(0,1fr);gap:16px;padding-top:65px;padding-bottom:78px}
+ .hero-copy{max-width:760px}
+ .hero-art{width:100%;max-width:650px;margin:0 auto}
+ .panda-watermark{width:190px;height:190px}
+ .hero-art:after{font-size:9px;letter-spacing:.15em}
+}
+@media(max-width:650px){
+ .hero{padding:58px 20px 58px;gap:12px}
+ .hero h1{font-size:clamp(2.65rem,11.5vw,3.7rem);line-height:1.08;max-width:12ch}
+ .hero .lead{font-size:14px;line-height:1.75}
+ .hero-meta{gap:10px 14px;margin-top:25px;line-height:1.5}
+ .panda-stamp{margin-top:20px;max-width:100%;animation:none}
+ .panda-stamp img{width:40px;height:40px;flex-basis:40px}
+ .panda-stamp span{font-size:8px;max-width:190px}
+ .hero-art{height:300px;margin-top:8px}
+ .code-window{transform:none!important;width:min(100%,440px)}
+ .hero-art:after{bottom:0;font-size:7px;letter-spacing:.12em}
+ .panda-watermark{width:155px;height:155px;bottom:22px}
+ .section{padding:68px 18px}
+ .section-head{margin-bottom:30px}
+ .section-head h2,.academy h2,.process-section h2,.quote-section h2,.contact-bar h2{font-size:clamp(2rem,9vw,3rem);line-height:1.14}
+ .pricing-note{margin:0 14px}
+ .course-item{align-items:flex-start}
+ .course-item>div{min-width:0}
+ .course-item small{line-height:1.5}
+ .booking-form{grid-template-columns:minmax(0,1fr);gap:12px}
+ .booking-form label,.booking-form .full{grid-column:1}
+ .contact-bar{gap:20px}
+ .contact-links{display:grid;grid-template-columns:1fr}
+ .robot-finale{grid-template-columns:1fr;padding:55px 20px;gap:0}
+ .robot-message{text-align:center}
+ .robot-message p{margin-left:auto;margin-right:auto}
+ .robot-stage{height:270px}
+}
+@media(prefers-reduced-motion:reduce){.panda-stamp{animation:none}}
