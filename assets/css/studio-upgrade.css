@@ -416,3 +416,12 @@ html.reveal-ready .reveal.is-visible{opacity:1;visibility:visible;transform:tran
 .service-pagination .page-status{font-size:12px;color:#c9bddf;white-space:nowrap;}
 #servicos{scroll-margin-top:78px;}
 @media(max-width:420px){.service-pagination{gap:8px}.service-pagination .page-arrow{padding:9px 11px;font-size:11px}.service-pagination .page-status{font-size:11px}}
+
+
+/* Setas laterais minimalistas para navegar pelo catálogo em blocos de dez. */
+.service-pagination{display:flex;align-items:center;justify-content:center;gap:18px;margin:22px auto 4px;}
+.service-pagination .page-arrow{display:grid;place-items:center;width:43px;height:43px;padding:0;border:1px solid #a98aff88;border-radius:50%;background:linear-gradient(145deg,#211936,#120f1d);color:#eee4ff;font:400 31px/1 Arial,sans-serif;cursor:pointer;box-shadow:0 5px 18px #0003;transition:transform .2s ease,background .2s ease,border-color .2s ease,box-shadow .2s ease;}
+.service-pagination .page-arrow:not(:disabled):hover{transform:scale(1.09);background:#8c65d533;border-color:#c5aaff;box-shadow:0 0 18px #a98aff44;}
+.service-pagination .page-arrow:disabled{opacity:.28;cursor:not-allowed;box-shadow:none;}
+.service-pagination .page-status{min-width:42px;text-align:center;font-size:12px;font-weight:700;letter-spacing:.08em;color:#cdbdf0;}
+@media(max-width:420px){.service-pagination{gap:15px}.service-pagination .page-arrow{width:39px;height:39px;font-size:29px}}
