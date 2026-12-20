@@ -129,7 +129,7 @@ window.SITE_DATA = {
   ["Peça de design digital",80,"Uma peça gráfica digital com uma rodada de ajustes."],
   ["Ajuste ou correção de site",60,"Por hora de trabalho, após diagnóstico."],
   ["Manutenção básica mensal",150,"Pequenos ajustes; hospedagem e domínio à parte."],
-  ["Aula individual avulsa",55,"Encontro online de até 60 minutos."]
+  ["Aula individual avançada",55,"Encontro online de até 60 minutos."]
  ],
  courses:[
   ["Programação do zero","Lógica, algoritmos, variáveis e pequenos projetos.","Iniciante","8 horas","R$ 249,00"],
@@ -144,7 +144,7 @@ window.SITE_DATA = {
   ["Aula em grupo","4 encontros de 60 min / mês","R$ 159,00","Valor por aluno. Turma e horário sujeitos à confirmação."],
   ["Grupo intensivo","8 encontros de 60 min / mês","R$ 279,00","Valor por aluno. Mais prática e acompanhamento."],
   ["Acompanhamento individual","4 encontros de 50 min / mês","R$ 219,00","Aulas personalizadas, com horário combinado."],
-  ["Aula individual avulsa","1 encontro de até 60 min","R$ 65,00","Para dúvidas específicas ou uma primeira experiência."]
+  ["Aula individual avançada","1 encontro de até 60 min","R$ 65,00","Para dúvidas específicas ou uma primeira experiência."]
  ]
 };
 window.SITE_DATA.services = window.SITE_DATA.services.concat(window.SITE_DATA.extraServices, [
