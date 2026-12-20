@@ -103,3 +103,36 @@ main>section:not(.hero):not(.robot-finale)::after{content:"";position:absolute;z
 .footer-main nav a{transition:color .2s ease,transform .2s ease}
 .footer-main nav a:hover{transform:translateY(-2px)}
 @media(prefers-reduced-motion:reduce){main>section:not(.hero):not(.robot-finale)::after,.discount-number,.trust-strip b{animation:none!important}.reveal-ready .reveal{opacity:1;transform:none;filter:none;transition:none}}
+
+/* Tipografia viva, contato rápido e mascote companheiro */
+.hero h1 span{display:inline-block;background-size:220% auto;animation:headlineFlow 4s ease-in-out infinite,headlineBob 3.2s ease-in-out infinite}
+@keyframes headlineFlow{0%,100%{background-position:0% center;filter:drop-shadow(0 0 0 #9a68ff00)}50%{background-position:100% center;filter:drop-shadow(0 0 15px #9a68ff55)}}
+@keyframes headlineBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.lead{animation:leadEnter 1s ease both}
+.lead strong{display:inline-block;color:#d6c5ff;text-shadow:0 0 16px #9a68ff55;animation:leadPulse 3s ease-in-out infinite}
+@keyframes leadEnter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes leadPulse{0%,100%{text-shadow:0 0 5px #9a68ff22}50%{text-shadow:0 0 18px #9a68ff99}}
+.section-head h2 span,.academy h2 span,.process-section h2 span,.quote-section h2 span,.contact-bar h2 span{display:inline-block;animation:headlineBob 4s ease-in-out infinite,gradientFlow 7s linear infinite}
+.whatsapp-float{position:fixed;z-index:12;right:19px;bottom:19px;display:flex;align-items:center;gap:9px;padding:12px 16px;border:1px solid #72e5a4aa;border-radius:30px;background:linear-gradient(135deg,#126b49,#168653);color:white;box-shadow:0 8px 28px #0008,0 0 22px #28c87835;font-weight:700;font-size:12px;animation:whatsappPop 3s ease-in-out infinite}
+.whatsapp-float:hover{transform:translateY(-4px) scale(1.03)}
+.whatsapp-float:first-letter{font-size:18px}
+@keyframes whatsappPop{0%,100%{box-shadow:0 8px 28px #0008,0 0 10px #28c87822}50%{box-shadow:0 8px 28px #0008,0 0 24px #28c87866}}
+.pet{position:absolute;z-index:3;width:118px;height:105px;right:3%;bottom:42px;animation:petHop 2.6s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes petHop{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-13px) rotate(4deg)}}
+.pet-body{position:absolute;width:76px;height:49px;left:24px;bottom:0;border-radius:48% 48% 40% 40%;background:linear-gradient(145deg,#f3c78e,#b87546);border:2px solid #f6d3a4;box-shadow:inset -7px -6px 0 #955b3e}
+.pet-head{position:absolute;z-index:2;width:76px;height:65px;left:22px;top:0;border-radius:48% 48% 45% 45%;background:linear-gradient(145deg,#ffdda9,#c98750);border:2px solid #f7d7aa;box-shadow:inset -6px -6px 0 #a96b43}
+.pet-ear{position:absolute;top:-3px;width:25px;height:35px;background:#bd784a;border:2px solid #f3c995;border-radius:80% 20% 50% 40%;z-index:1}
+.pet-ear-left{left:24px;transform:rotate(-18deg)}.pet-ear-right{right:20px;transform:scaleX(-1) rotate(-18deg)}
+.pet-eye{position:absolute;top:28px;width:6px;height:8px;border-radius:50%;background:#34251f;animation:petBlink 4s infinite}
+.pet-eye-left{left:20px}.pet-eye-right{right:20px}
+@keyframes petBlink{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.12)}}
+.pet-nose{position:absolute;left:34px;top:39px;width:9px;height:7px;border-radius:50%;background:#4b302b}
+.pet-cheek{position:absolute;top:41px;width:10px;height:5px;border-radius:50%;background:#ef9d9d;opacity:.7}
+.pet-cheek-left{left:8px}.pet-cheek-right{right:8px}
+.pet-leg{position:absolute;bottom:-7px;width:14px;height:20px;border-radius:8px;background:#c98750;border:2px solid #f4c995;animation:petPaw .55s ease-in-out infinite alternate}
+.pet-leg-one{left:12px}.pet-leg-two{right:12px;animation-delay:.25s}
+@keyframes petPaw{to{transform:translateY(-5px) rotate(12deg)}}
+.pet-tail{position:absolute;right:0;bottom:24px;width:30px;height:14px;border:7px solid #bd784a;border-left:0;border-bottom:0;border-radius:0 100% 0 0;transform-origin:left center;animation:petTail .45s ease-in-out infinite alternate}
+@keyframes petTail{to{transform:rotate(28deg)}}
+@media(max-width:700px){.pet{right:1%;bottom:27px;transform:scale(.83);transform-origin:bottom right}.whatsapp-float{right:12px;bottom:12px;padding:10px 13px}.whatsapp-float span{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.hero h1 span,.lead,.lead strong,.section-head h2 span,.academy h2 span,.process-section h2 span,.quote-section h2 span,.contact-bar h2 span,.whatsapp-float,.pet,.pet-tail,.pet-leg{animation:none!important}}
