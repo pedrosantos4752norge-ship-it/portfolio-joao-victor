@@ -136,3 +136,18 @@ main>section:not(.hero):not(.robot-finale)::after{content:"";position:absolute;z
 @keyframes petTail{to{transform:rotate(28deg)}}
 @media(max-width:700px){.pet{right:1%;bottom:27px;transform:scale(.83);transform-origin:bottom right}.whatsapp-float{right:12px;bottom:12px;padding:10px 13px}.whatsapp-float span{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.hero h1 span,.lead,.lead strong,.section-head h2 span,.academy h2 span,.process-section h2 span,.quote-section h2 span,.contact-bar h2 span,.whatsapp-float,.pet,.pet-tail,.pet-leg{animation:none!important}}
+
+/* Mascote canino: husky estilizado na cena final do próprio site */
+.pet-body{background:linear-gradient(155deg,#f7f8ff 0 25%,#555d78 26% 57%,#e8ecf7 58% 76%,#444c66 77%);border:2px solid #aebbdc;box-shadow:inset -7px -6px 0 #31394f,0 0 18px #7c9bff22}
+.pet-head{background:radial-gradient(ellipse at 50% 68%,#f7f8ff 0 27%,transparent 28%),linear-gradient(160deg,#e9edfa 0 20%,#424b68 21% 43%,#f6f7ff 44% 75%,#7c89a8 76%);border:2px solid #c5d2ee;box-shadow:inset -6px -6px 0 #68738f,0 0 14px #7e9dff22}
+.pet-ear{background:linear-gradient(135deg,#3e4764,#d9e0f2 72%);border-color:#c6d1e8}
+.pet-ear:after{content:"";position:absolute;inset:7px 5px 5px;background:#9b7898;border-radius:80% 20% 50% 40%;opacity:.8}
+.pet-nose{left:32px;top:40px;width:12px;height:9px;background:radial-gradient(circle at 35% 25%,#fff 0 10%,#252b3a 12% 100%);border-radius:55% 55% 65% 65%;box-shadow:0 2px 2px #0008}
+.pet-head:after{content:"";position:absolute;left:25px;top:43px;width:25px;height:13px;border-radius:50%;background:#f4f5fc;box-shadow:0 0 0 1px #d4d9e8;z-index:-0}
+.pet-cheek{background:#f0a1b9;opacity:.5}
+.pet-eye{background:#75dfff;box-shadow:0 0 8px #5fdcff}
+.pet-body:after{content:"";position:absolute;left:14px;top:7px;width:45px;height:7px;border-radius:9px;background:linear-gradient(90deg,#222b44,#5a6d91,#222b44);box-shadow:0 0 8px #6acaff66}
+.pet-body:before{content:"JV";position:absolute;z-index:2;left:32px;top:9px;font:700 5px var(--display);color:#8de6ff}
+.pet-tail{border-color:#dfe5f5;border-top-color:#4d5877;border-width:8px}
+.pet-leg{background:linear-gradient(90deg,#e9edf8,#9daac6);border-color:#d9e2f5}
+.pet{filter:drop-shadow(0 8px 8px #0005)}
