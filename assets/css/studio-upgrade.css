@@ -322,3 +322,23 @@ body{overflow-x:clip}
 .reveal,.reveal.is-visible,.motion-in{opacity:1!important;visibility:visible!important;transform:none!important}
 .reveal-ready .reveal{transition:opacity .35s ease,transform .35s ease}
 @media(prefers-reduced-motion:reduce){.reveal-ready .reveal{transition:none!important}}
+
+/* Catálogo completo em duas colunas, sem paginação. */
+#service-grid.service-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important;align-items:stretch}
+#service-pagination{display:none!important}
+#service-grid .service-card{height:100%;min-width:0}
+#service-grid .service-card h3,#service-grid .service-card p{overflow-wrap:anywhere}
+@media(max-width:420px){#service-grid.service-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}#service-grid .service-card{padding:13px 11px;min-height:0}#service-grid .service-card h3{font-size:13px}#service-grid .service-card p,#service-grid .service-card li{font-size:10px}#service-grid .service-card .mini-link{font-size:10px;white-space:normal}}
+/* Robô caminhando e trabalhando. */
+.room-robot{animation:robotWalkWork 7s ease-in-out infinite!important}
+.mini-leg-left{animation:legWalkA .34s ease-in-out infinite alternate!important}
+.mini-leg-right{animation:legWalkB .34s ease-in-out infinite alternate!important}
+.mini-arm-left{animation:armWorkLeft .8s ease-in-out infinite alternate!important}
+.mini-arm-right{animation:armWorkRight .65s ease-in-out infinite alternate!important}
+.mini-head{animation:robotHeadTilt 3.8s ease-in-out infinite}
+.mini-head i,.mini-head b{animation:robotEyeBlink 4.5s infinite}
+.mini-antenna:after{animation:robotAntennaGlow 1.4s ease-in-out infinite alternate}
+@keyframes robotHeadTilt{0%,100%{rotate:0deg}30%{rotate:-5deg}65%{rotate:4deg}}
+@keyframes robotEyeBlink{0%,43%,47%,100%{transform:scaleY(1)}45%{transform:scaleY(.12)}}
+@keyframes robotAntennaGlow{from{filter:brightness(.8);box-shadow:0 0 5px #a98aff}to{filter:brightness(1.5);box-shadow:0 0 15px #a98aff,0 0 22px #69dcff}}
+@media(prefers-reduced-motion:reduce){.room-robot,.mini-leg-left,.mini-leg-right,.mini-arm-left,.mini-arm-right,.mini-head,.mini-head i,.mini-head b,.mini-antenna:after{animation:none!important}}
