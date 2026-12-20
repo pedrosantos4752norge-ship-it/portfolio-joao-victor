@@ -1,0 +1,13 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      // Replace this value with your Firebase Authentication user's UID.
+      return request.auth != null && request.auth.uid == "COLE_AQUI_O_UID_DO_ADMIN";
+    }
+    match /siteContent/{document} {
+      allow read: if document == "main";
+      allow create, update, delete: if isAdmin();
+    }
+  }
+}
