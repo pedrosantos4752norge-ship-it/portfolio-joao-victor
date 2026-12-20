@@ -602,3 +602,39 @@ html.reveal-ready .reveal.is-visible{opacity:1;visibility:visible;transform:tran
 @media(max-width:850px){.process-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media(max-width:620px){.projects-section .project-grid{grid-template-columns:1fr;}.process-grid{grid-template-columns:1fr 1fr;gap:10px;}.process-card{padding:16px}.about-mini{align-items:flex-start;padding:17px;gap:13px;}.about-mini .about-mark{flex-basis:48px}.about-mini p{font-size:12px}}
 @media(max-width:380px){.process-grid{grid-template-columns:1fr}}
+
+
+/* Destaque especial para o contato com o desenvolvedor */
+.developer-cta-label{
+  display:inline-flex;
+  align-items:center;
+  gap:.28em;
+  font-weight:800;
+  letter-spacing:.045em;
+  text-transform:uppercase;
+  color:#f5edff;
+  text-shadow:0 0 10px #b58aff88,0 0 22px #8d5cf455;
+}
+.developer-cta-label b{
+  position:relative;
+  display:inline-block;
+  color:#d9c3ff;
+  background:linear-gradient(100deg,#f0e5ff 0%,#b88aff 45%,#7ce5ed 100%);
+  background-clip:text;
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 0 7px #a879ff66);
+}
+.developer-cta-label b:after{
+  content:"";
+  position:absolute;
+  left:0;right:0;bottom:-3px;height:1px;
+  background:linear-gradient(90deg,transparent,#c7a5ff,#72e1ec,transparent);
+  opacity:.9;
+}
+.contact-links .developer-cta-label{flex-wrap:wrap}
+.request-form .btn .developer-cta-label{font-size:.94em}
+@media(prefers-reduced-motion:no-preference){
+ .developer-cta-label b{animation:developerGlow 3.2s ease-in-out infinite alternate}
+ @keyframes developerGlow{from{filter:drop-shadow(0 0 4px #a879ff55)}to{filter:drop-shadow(0 0 11px #a879ffbb)}}
+}
