@@ -358,3 +358,35 @@ html.reveal-ready .reveal.is-visible{opacity:1;visibility:visible;transform:tran
 @keyframes robotBodyTilt{0%,100%{rotate:0deg}30%{rotate:-3deg}70%{rotate:3deg}}
 @keyframes robotWave{0%,72%,100%{rotate:0deg}82%{rotate:-24deg}91%{rotate:12deg}}
 @media(prefers-reduced-motion:reduce){.robot-room .room-robot,.robot-room .mini-body,.robot-room .mini-arm-left,.robot-room .mini-arm-right,.robot-room .mini-head,.robot-room .mini-head i,.robot-room .mini-head b,.robot-room .mini-antenna:after,.robot-room .mini-leg-left,.robot-room .mini-leg-right{animation:none!important}}
+
+
+/* Catálogo enxuto: nome, resumo de até duas linhas e preço em destaque. */
+#service-grid .service-card{gap:0;padding:19px;}
+#service-grid .service-card h3{margin:12px 0 7px;line-height:1.28;}
+#service-grid .service-card p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;min-height:2.9em;margin:0;color:#bdb6cc;font-size:12px;line-height:1.45;}
+#service-grid .service-card .service-price{align-self:flex-start;margin-top:13px;}
+#service-grid .service-card .mini-link{align-self:flex-start;margin-top:12px;padding:8px 11px;border:1px solid #a78bfa66;border-radius:8px;background:#9c78e815;}
+#service-grid .service-card .card-icon{font-size:20px;}
+/* Mascote mais vivo: caminhada, pausa para acenar e brilho de antena. */
+.robot-room .room-robot{animation:mascotJourney 8s ease-in-out infinite!important;}
+.robot-room .mini-body{animation:mascotBounce .72s ease-in-out infinite!important;}
+.robot-room .mini-head{animation:mascotLook 3.4s ease-in-out infinite!important;}
+.robot-room .mini-arm-left{animation:mascotWave 3.4s ease-in-out infinite!important;}
+.robot-room .mini-arm-right{animation:mascotWork .58s ease-in-out infinite alternate!important;}
+.robot-room .mini-leg-left{animation:mascotStepA .34s ease-in-out infinite alternate!important;}
+.robot-room .mini-leg-right{animation:mascotStepB .34s ease-in-out infinite alternate!important;}
+.robot-room .mini-antenna:after{animation:mascotSignal 1.15s ease-in-out infinite alternate!important;}
+.robot-room .room-robot:after{content:"Olá!";position:absolute;left:45px;top:-8px;padding:5px 9px;border:1px solid #9d83dc;border-radius:10px 10px 10px 2px;background:#171326;color:#e8dcff;font:700 9px var(--font);box-shadow:0 5px 18px #0005;opacity:0;animation:mascotHello 8s ease-in-out infinite;}
+.robot-room .robot-glow{animation:mascotGlow 4s ease-in-out infinite alternate;}
+@keyframes mascotJourney{0%,7%{translate:0 0}19%{translate:25px -2px}29%,48%{translate:42px 0}57%{translate:42px 0}69%{translate:20px -2px}79%,100%{translate:0 0}}
+@keyframes mascotBounce{0%,100%{translate:0 0}50%{translate:0 -3px}}
+@keyframes mascotLook{0%,15%,100%{rotate:0deg}24%{rotate:-8deg}38%{rotate:6deg}55%{rotate:0deg}}
+@keyframes mascotWave{0%,25%,100%{rotate:0deg}34%,43%,52%{rotate:-48deg}39%,48%{rotate:-22deg}}
+@keyframes mascotWork{from{rotate:8deg}to{rotate:48deg}}
+@keyframes mascotStepA{from{rotate:14deg}to{rotate:-14deg}}
+@keyframes mascotStepB{from{rotate:-14deg}to{rotate:14deg}}
+@keyframes mascotSignal{from{scale:.8;filter:brightness(.8);box-shadow:0 0 5px #a98aff}to{scale:1.25;filter:brightness(1.6);box-shadow:0 0 17px #a98aff,0 0 24px #69dcff}}
+@keyframes mascotHello{0%,31%,100%{opacity:0;translate:0 5px}37%,51%{opacity:1;translate:0 0}}
+@keyframes mascotGlow{from{opacity:.55;scale:.92}to{opacity:1;scale:1.08}}
+@media(max-width:420px){#service-grid .service-card{padding:13px 11px}#service-grid .service-card p{font-size:10px;min-height:2.9em}#service-grid .service-card .service-price{font-size:9px;padding:6px 7px}#service-grid .service-card .mini-link{font-size:10px;padding:7px 8px}}
+@media(prefers-reduced-motion:reduce){.robot-room .room-robot,.robot-room .mini-body,.robot-room .mini-head,.robot-room .mini-arm-left,.robot-room .mini-arm-right,.robot-room .mini-leg-left,.robot-room .mini-leg-right,.robot-room .mini-antenna:after,.robot-room .room-robot:after,.robot-room .robot-glow{animation:none!important}}
