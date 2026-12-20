@@ -8,7 +8,7 @@ function message(el,text,error=false){el.textContent=text;el.classList.toggle("e
 function parse(id){try{return JSON.parse($(id).value)}catch(e){throw new Error("JSON inválido no campo "+id+". Revise vírgulas, aspas e colchetes.")}}
 function fillCatalog(){["services","prices","courses","plans"].forEach(k=>$(k+"-json").value=JSON.stringify(catalog[k]||[],null,2))}
 function fillProfile(){ $("brand-name").value=profile.brandName||"Studio Digital";$("hero-description").value=profile.heroDescription||"";$("brand-slogan").value=profile.slogan||"";$("public-email").value=profile.email||"";$("public-whatsapp").value=profile.whatsapp||"" }
-async function loadContent(){const snap=await getDoc(doc(db,"siteContent","main"));const value=snap.exists()?snap.data():{};catalog=value.catalog||{};profile=value.profile||{};fillCatalog();fillProfile()}
+async function loadContent(){const snap=await getDoc(doc(db,"siteContent","main"));const value=snap.exists()?snap.data():{};catalog=value.catalog||window.SITE_DATA||{};profile=value.profile||{};fillCatalog();fillProfile()}
 function showDashboard(user){$("login-panel").hidden=true;$("dashboard").hidden=false;$("admin-user").textContent=user.email||"Conta autenticada"}
 function showLogin(){$("login-panel").hidden=false;$("dashboard").hidden=true}
 if(!isFirebaseConfigured){message(loginMessage,"Configuração pendente: preencha assets/js/firebase-config.js com os dados do seu app Web Firebase.",true);$("login-form").addEventListener("submit",e=>{e.preventDefault();message(loginMessage,"Configure o Firebase antes de entrar.",true)})}
