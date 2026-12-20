@@ -438,3 +438,6 @@ html.reveal-ready .reveal.is-visible{opacity:1;visibility:visible;transform:tran
 #service-pagination .page-arrow{display:grid;place-items:center;width:44px;height:44px;border:1px solid #a98aff88;border-radius:50%;background:#211936;color:#f2eaff;font:32px/1 Arial,sans-serif;cursor:pointer;}
 #service-pagination .page-arrow:disabled{opacity:.3;cursor:default;}
 #service-pagination .page-status{min-width:48px;text-align:center;color:#cdbdf0;font-size:12px;font-weight:700;}
+
+/* Ao paginar, posiciona o começo dos cartões abaixo do cabeçalho fixo. */
+#service-grid{scroll-margin-top:112px;}
