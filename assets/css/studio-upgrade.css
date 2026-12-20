@@ -835,3 +835,15 @@ html.reveal-ready .reveal.is-visible{opacity:1;visibility:visible;transform:tran
 .faq-item p{margin:0;padding:0 20px 19px;color:#bcb5cd;font-size:13px;line-height:1.8}
 @media(max-width:760px){.faq-layout{grid-template-columns:1fr}.faq-intro{position:relative;top:auto}.hero-proofline{font-size:8px;letter-spacing:.09em}.certificate-dialog{padding:14px}.certificate-dialog .certificate-paper{min-height:510px;padding:27px 20px 18px}.certificate-dialog .certificate-description{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.proof-dot{animation:none}.service-card,.certificate-expand{transition:none}.service-card:hover,.certificate-expand:hover{transform:none}}
+
+/* Certificados: botão sempre separado do documento, sem sobreposição */
+.certificates-section .certificate-grid{align-items:stretch;gap:clamp(18px,2.6vw,30px)}
+.certificates-section .certificate-card{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:18px;min-width:0;padding:16px 16px 20px;overflow:visible}
+.certificates-section .certificate-paper{width:100%;height:auto;min-height:510px;flex:1 0 auto;margin:0}
+.certificates-section .certificate-expand{position:relative;inset:auto;z-index:1;flex:0 0 auto;width:100%;min-height:44px;margin:0;padding:12px 16px;line-height:1.4;white-space:normal}
+@media(max-width:560px){
+ .certificates-section .certificate-grid{gap:22px}
+ .certificates-section .certificate-card{gap:16px;padding:13px 13px 18px}
+ .certificates-section .certificate-paper{min-height:480px}
+ .certificates-section .certificate-expand{min-height:46px;margin:0}
+}
