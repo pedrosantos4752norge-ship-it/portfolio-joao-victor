@@ -323,9 +323,8 @@ html.reveal-ready .reveal:not(.is-visible){opacity:0;visibility:hidden;transform
 html.reveal-ready .reveal.is-visible{opacity:1;visibility:visible;transform:translate3d(0,0,0);filter:none;transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1),filter .65s ease}
 @media(prefers-reduced-motion:reduce){html.reveal-ready .reveal,html.reveal-ready .reveal:not(.is-visible){opacity:1;visibility:visible;transform:none;filter:none;transition:none!important}}
 
-/* Catálogo completo em duas colunas, sem paginação. */
+/* Catálogo em páginas de 10 serviços, com navegação por setas. */
 #service-grid.service-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important;align-items:stretch}
-#service-pagination{display:none!important}
 #service-grid .service-card{height:100%;min-width:0}
 #service-grid .service-card h3,#service-grid .service-card p{overflow-wrap:anywhere}
 @media(max-width:420px){#service-grid.service-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}#service-grid .service-card{padding:13px 11px;min-height:0}#service-grid .service-card h3{font-size:13px}#service-grid .service-card p,#service-grid .service-card li{font-size:10px}#service-grid .service-card .mini-link{font-size:10px;white-space:normal}}
@@ -425,3 +424,8 @@ html.reveal-ready .reveal.is-visible{opacity:1;visibility:visible;transform:tran
 .service-pagination .page-arrow:disabled{opacity:.28;cursor:not-allowed;box-shadow:none;}
 .service-pagination .page-status{min-width:42px;text-align:center;font-size:12px;font-weight:700;letter-spacing:.08em;color:#cdbdf0;}
 @media(max-width:420px){.service-pagination{gap:15px}.service-pagination .page-arrow{width:39px;height:39px;font-size:29px}}
+
+/* Ajustes finais: espaço entre a mensagem e a animação, paginação visível. */
+#service-pagination{display:flex!important}
+#service-pagination:empty{display:none!important}
+@media(max-width:650px){.robot-finale{row-gap:30px!important}.robot-stage.robot-room{margin:30px auto 0!important}}
