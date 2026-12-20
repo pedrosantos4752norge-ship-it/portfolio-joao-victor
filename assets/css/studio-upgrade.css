@@ -316,3 +316,9 @@ body{overflow-x:clip}
 @media(prefers-reduced-motion:reduce){
  .room-robot,.mini-leg-left,.mini-leg-right{animation:none!important}
 }
+
+/* Conteúdo sempre visível: animação nunca pode esconder o site se o JS falhar. */
+.reveal-ready .reveal,.reveal-ready .reveal.is-visible,
+.reveal,.reveal.is-visible,.motion-in{opacity:1!important;visibility:visible!important;transform:none!important}
+.reveal-ready .reveal{transition:opacity .35s ease,transform .35s ease}
+@media(prefers-reduced-motion:reduce){.reveal-ready .reveal{transition:none!important}}
