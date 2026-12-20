@@ -30,18 +30,18 @@ window.SITE_DATA = {
   ["Aula individual avulsa",55,"Encontro online de até 60 minutos."]
  ],
  courses:[
-  ["Programação do zero","Lógica, algoritmos, variáveis e pequenos projetos.","Iniciante","8 horas","R$ 189,00"],
-  ["Desenvolvimento de jogos","Conceitos de gameplay, cenas, interface e protótipo 2D.","Iniciante","8 horas","R$ 229,00"],
-  ["Criação de sites","HTML, CSS, responsividade e publicação de uma página.","Iniciante","8 horas","R$ 219,00"],
-  ["Modelagem 3D","Formas, objetos, materiais e renderização básica.","Iniciante","8 horas","R$ 199,00"],
-  ["Informática básica","Arquivos, internet, programas e segurança digital.","Iniciante","6 horas","R$ 149,00"],
-  ["Inteligência artificial","Conceitos, ferramentas, prompts e uso responsável.","Iniciante","6 horas","R$ 179,00"],
-  ["Design digital","Cores, composição, tipografia e criação de peças digitais.","Iniciante","8 horas","R$ 179,00"]
+  ["Programação do zero","Lógica, algoritmos, variáveis e pequenos projetos.","Iniciante","8 horas","R$ 249,00"],
+  ["Desenvolvimento de jogos","Conceitos de gameplay, cenas, interface e protótipo 2D.","Iniciante","8 horas","R$ 279,00"],
+  ["Criação de sites","HTML, CSS, responsividade e publicação de uma página.","Iniciante","8 horas","R$ 269,00"],
+  ["Modelagem 3D","Formas, objetos, materiais e renderização básica.","Iniciante","8 horas","R$ 249,00"],
+  ["Informática básica","Arquivos, internet, programas e segurança digital.","Iniciante","6 horas","R$ 189,00"],
+  ["Inteligência artificial","Conceitos, ferramentas, prompts e uso responsável.","Iniciante","6 horas","R$ 219,00"],
+  ["Design digital","Cores, composição, tipografia e criação de peças digitais.","Iniciante","8 horas","R$ 229,00"]
  ],
  plans:[
-  ["Aula em grupo","4 encontros de 60 min / mês","R$ 119,00","Valor por aluno. Turma e horário sujeitos à confirmação."],
-  ["Grupo intensivo","8 encontros de 60 min / mês","R$ 209,00","Valor por aluno. Mais prática e acompanhamento."],
-  ["Acompanhamento individual","4 encontros de 50 min / mês","R$ 179,00","Aulas personalizadas, com horário combinado."],
-  ["Aula individual avulsa","1 encontro de até 60 min","R$ 55,00","Para dúvidas específicas ou uma primeira experiência."]
+  ["Aula em grupo","4 encontros de 60 min / mês","R$ 159,00","Valor por aluno. Turma e horário sujeitos à confirmação."],
+  ["Grupo intensivo","8 encontros de 60 min / mês","R$ 279,00","Valor por aluno. Mais prática e acompanhamento."],
+  ["Acompanhamento individual","4 encontros de 50 min / mês","R$ 219,00","Aulas personalizadas, com horário combinado."],
+  ["Aula individual avulsa","1 encontro de até 60 min","R$ 65,00","Para dúvidas específicas ou uma primeira experiência."]
  ]
 };
