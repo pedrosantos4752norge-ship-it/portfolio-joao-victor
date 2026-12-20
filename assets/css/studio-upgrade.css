@@ -847,3 +847,32 @@ html.reveal-ready .reveal.is-visible{opacity:1;visibility:visible;transform:tran
  .certificates-section .certificate-paper{min-height:480px}
  .certificates-section .certificate-expand{min-height:46px;margin:0}
 }
+
+
+/* Opções de contratação por serviço */
+.service-card .service-options-trigger{
+ border:0;background:transparent;padding:0;font:inherit;cursor:pointer;
+}
+.service-options-dialog{
+ width:min(760px,94vw);max-width:760px;max-height:88vh;overflow:auto;
+ padding:clamp(20px,4vw,34px);border:1px solid #a98aff77;border-radius:22px;
+ color:#f5f0ff;background:radial-gradient(circle at 100% 0,#9c69ff20,transparent 38%),#12101e;
+ box-shadow:0 30px 100px #000b;
+}
+.service-options-dialog::backdrop{background:#05040bdc;backdrop-filter:blur(8px)}
+.service-options-dialog h2{margin:10px 48px 8px 0;font:700 clamp(24px,4vw,34px)/1.15 'Space Grotesk',sans-serif}
+.service-options-note{max-width:620px;color:#bcb5cd;font-size:13px;line-height:1.7}
+.service-options-close{position:sticky;top:0;float:right;width:40px;height:40px;border:1px solid #ffffff30;border-radius:50%;background:#28203b;color:#fff;font-size:25px;cursor:pointer}
+.service-options-list{display:grid;gap:12px;margin:22px 0}
+.service-option{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:16px;padding:17px;border:1px solid #a78bfa35;border-radius:14px;background:linear-gradient(145deg,#211a35,#151222)}
+.service-option span{color:#d7c5ff;font:700 15px 'Space Grotesk',sans-serif}
+.service-option p{margin:5px 0 0;color:#aaa4bb;font-size:12px;line-height:1.6}
+.service-option strong{white-space:nowrap;color:#83e5ec;font:700 17px 'Space Grotesk',sans-serif}
+.service-option a{padding:10px 13px;border:1px solid #a98aff66;border-radius:9px;color:#f0e8ff;text-decoration:none;font-size:12px;font-weight:800;white-space:nowrap}
+.service-option a:hover{background:#9b6cff2b}
+.service-options-foot{display:block;color:#958da8;font-size:11px;line-height:1.6}
+@media(max-width:560px){
+ .service-option{grid-template-columns:1fr auto;gap:10px}
+ .service-option strong{grid-column:1;grid-row:2}
+ .service-option a{grid-column:2;grid-row:1 / span 2}
+}
