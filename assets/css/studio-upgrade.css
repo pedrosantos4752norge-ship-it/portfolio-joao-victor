@@ -754,3 +754,33 @@ html.reveal-ready .reveal.is-visible{opacity:1;visibility:visible;transform:tran
   .certificate-card{transition:none}
   .certificate-card:hover{transform:none}
 }
+
+
+/* Certificados em formato de documento, com moldura, selo e assinatura visual. */
+.certificates-section .certificate-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:22px}
+.certificates-section .certificate-card{padding:10px;border:1px solid #c4a66a;background:linear-gradient(145deg,#302344,#171324);border-radius:18px;box-shadow:0 18px 48px #0006;overflow:visible}
+.certificate-paper{position:relative;isolation:isolate;min-height:510px;height:100%;padding:25px 24px 17px;text-align:center;color:#332b25;border:1px solid #b79a62;outline:1px solid #d9c99f;outline-offset:-7px;border-radius:11px;background:radial-gradient(ellipse at 50% 0%,#fffef2,#f4ecd9 72%,#e9ddc3);box-shadow:inset 0 0 35px #b99c6330;display:flex;flex-direction:column;align-items:center}
+.certificate-paper:before,.certificate-paper:after{content:"✦";position:absolute;color:#b18b48;font-size:18px;top:13px}
+.certificate-paper:before{left:15px}.certificate-paper:after{right:15px}
+.certificate-topline{font:700 10px 'Space Grotesk',sans-serif;letter-spacing:.24em;color:#806333;display:flex;align-items:center;gap:10px}
+.certificate-topline span{color:#b18b48}
+.certificate-emblem{display:grid;place-items:center;width:53px;height:53px;margin:17px auto 12px;border:2px solid #b99a5e;border-radius:50%;outline:1px solid #b99a5e;outline-offset:4px;color:#806333;font:700 17px 'Space Grotesk',sans-serif;letter-spacing:-.08em;background:linear-gradient(145deg,#fff9e9,#e8d7ae);box-shadow:0 4px 12px #80633320}
+.certificate-kicker{font:700 9px 'DM Sans',sans-serif;letter-spacing:.13em;color:#8b7146}
+.certificate-paper h3{max-width:27ch;margin:10px auto 8px;color:#28231f;font:700 clamp(19px,2.2vw,25px)/1.18 'Space Grotesk',sans-serif;letter-spacing:-.045em}
+.certificate-rule{width:66px;height:2px;margin:6px auto 12px;background:linear-gradient(90deg,transparent,#b18b48,transparent)}
+.certificate-intro{margin:0 0 2px;color:#75664f;font:italic 12px Georgia,serif}
+.certificate-recipient{padding:0 0 5px;color:#312820;font:italic 600 clamp(18px,2vw,23px) Georgia,serif;border-bottom:1px solid #b9a47c;max-width:100%}
+.certificate-description{max-width:43ch;margin:12px auto 16px;color:#574d40;font:12px/1.65 'DM Sans',sans-serif}
+.certificate-bottom{display:grid;grid-template-columns:1fr 58px 1fr;align-items:end;gap:8px;width:100%;margin-top:auto;padding-top:9px}
+.certificate-date{text-align:left;color:#6b5d49;font:10px/1.6 'DM Sans',sans-serif}
+.certificate-seal{display:grid;place-content:center;width:55px;height:55px;border:2px solid #b18b48;border-radius:50%;color:#9b773a;font-size:16px;line-height:1;background:radial-gradient(circle,#f8edcf,#e7d5aa);box-shadow:0 2px 7px #80633325}
+.certificate-seal small{font:700 6px/1.2 'DM Sans',sans-serif;letter-spacing:.09em}
+.certificate-sign{text-align:center;min-width:0}
+.signature-script{display:block;color:#42334c;font:italic 29px/1 'Brush Script MT','Segoe Script',cursive;transform:rotate(-5deg);white-space:nowrap}
+.certificate-sign i{display:block;height:1px;margin:3px 0 4px;background:#9d8966}
+.certificate-sign small{display:block;color:#6b5d49;font:9px/1.3 'DM Sans',sans-serif}
+.certificate-foot{width:100%;margin-top:13px;padding-top:8px;border-top:1px solid #c9b78e;color:#8a7755;font:700 7px 'DM Sans',sans-serif;letter-spacing:.12em}
+.certificate-foot span{color:#b18b48;padding:0 5px}
+@media(max-width:850px){.certificates-section .certificate-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.certificate-paper{min-height:480px;padding:23px 18px 15px}.certificate-paper h3{font-size:21px}.certificate-description{font-size:11px}.certificate-recipient{font-size:19px}.certificate-bottom{grid-template-columns:1fr 48px 1fr;gap:5px}.certificate-seal{width:46px;height:46px}.certificate-date{font-size:9px}.certificate-sign small{font-size:8px}.signature-script{font-size:26px}}
+@media(prefers-reduced-motion:reduce){.certificates-section .certificate-card{transition:none}}
