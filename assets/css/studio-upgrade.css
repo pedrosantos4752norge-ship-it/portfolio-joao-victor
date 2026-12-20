@@ -317,11 +317,11 @@ body{overflow-x:clip}
  .room-robot,.mini-leg-left,.mini-leg-right{animation:none!important}
 }
 
-/* Conteúdo sempre visível: animação nunca pode esconder o site se o JS falhar. */
-.reveal-ready .reveal,.reveal-ready .reveal.is-visible,
-.reveal,.reveal.is-visible,.motion-in{opacity:1!important;visibility:visible!important;transform:none!important}
-.reveal-ready .reveal{transition:opacity .35s ease,transform .35s ease}
-@media(prefers-reduced-motion:reduce){.reveal-ready .reveal{transition:none!important}}
+/* As seções entram suavemente quando chegam à área visível. */
+.reveal{opacity:1;transform:none;filter:none}
+.reveal-ready .reveal{opacity:0;visibility:hidden;transform:translate3d(0,28px,0) scale(.985);filter:blur(3px);transition:opacity .68s ease,transform .68s cubic-bezier(.2,.7,.2,1),filter .68s ease;transition-delay:calc(var(--reveal-delay,0)*55ms)}
+.reveal-ready .reveal.is-visible{opacity:1;visibility:visible;transform:translate3d(0,0,0) scale(1);filter:blur(0)}
+@media(prefers-reduced-motion:reduce){.reveal-ready .reveal{opacity:1;visibility:visible;transform:none;filter:none;transition:none!important}}
 
 /* Catálogo completo em duas colunas, sem paginação. */
 #service-grid.service-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important;align-items:stretch}
