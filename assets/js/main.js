@@ -13,7 +13,7 @@ const courseSelect=document.querySelector("#booking-course");
 courseSelect.innerHTML='<option value="">Selecione o curso</option>'+d.courses.map(c=>`<option>${c[0]}</option>`).join("");
 document.querySelector("#booking-plan").innerHTML='<option value="">Selecione o plano</option>'+d.plans.map(p=>`<option>${p[0]} • ${p[2]}</option>`).join("");
 document.querySelectorAll(".course-select").forEach(b=>b.addEventListener("click",()=>{courseSelect.value=b.dataset.course;document.querySelector("#booking").scrollIntoView({behavior:"smooth",block:"center"});document.querySelector("#booking-plan").focus()}));
-document.querySelectorAll(".plan-select").forEach(b=>b.addEventListener("click",()=>{document.querySelector("#booking-plan").value=d.plans.find(p=>p[0]===b.dataset.plan).slice(0,3).join(" • ");document.querySelector("#booking").scrollIntoView({behavior:"smooth",block:"center"})}));
+document.querySelectorAll(".plan-select").forEach(b=>b.addEventListener("click",()=>{document.querySelector("#booking-plan").value=d.plans.find(p=>p[0]===b.dataset.plan).slice(0,1).concat(d.plans.find(p=>p[0]===b.dataset.plan)[2]).join(" • ");document.querySelector("#booking").scrollIntoView({behavior:"smooth",block:"center"})}));
 const dateInput=document.querySelector('[name="class-date"]');
 if(dateInput){const today=new Date();dateInput.min=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);}
 document.querySelector("#booking").addEventListener("submit",e=>{
