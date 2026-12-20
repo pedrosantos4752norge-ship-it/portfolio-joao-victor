@@ -405,3 +405,14 @@ html.reveal-ready .reveal.is-visible{opacity:1;visibility:visible;transform:tran
 .robot-finale{margin-top:clamp(28px,5vw,58px)!important;padding-top:clamp(28px,4vw,48px)!important;border-top:1px solid #9c7be833;position:relative;}
 .robot-finale:before{content:"";position:absolute;top:0;left:50%;width:min(76px,18vw);height:2px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,#a78bfa,transparent);box-shadow:0 0 16px #9b78ef66;}
 @media(max-width:600px){#service-grid .service-category{min-height:185px;padding:16px 13px}#service-grid .service-category h3{font-size:14px}#service-grid .service-category p{font-size:10px;min-height:3em}#service-grid .service-category .service-price{font-size:10px}}
+
+
+/* Paginação objetiva do catálogo: dez serviços por página. */
+.service-pagination{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;margin:24px auto 4px;}
+.service-pagination:empty{display:none;}
+.service-pagination .page-arrow{border:1px solid #9c7be866;border-radius:10px;background:#171326;color:#eee5ff;padding:10px 16px;font:600 12px inherit;cursor:pointer;transition:background .2s,border-color .2s,transform .2s;}
+.service-pagination .page-arrow:not(:disabled):hover{background:#8c65d52b;border-color:#b69aff;transform:translateY(-2px);}
+.service-pagination .page-arrow:disabled{opacity:.35;cursor:not-allowed;}
+.service-pagination .page-status{font-size:12px;color:#c9bddf;white-space:nowrap;}
+#servicos{scroll-margin-top:78px;}
+@media(max-width:420px){.service-pagination{gap:8px}.service-pagination .page-arrow{padding:9px 11px;font-size:11px}.service-pagination .page-status{font-size:11px}}
