@@ -16,7 +16,7 @@ async function start(){
           const lead=document.querySelector(".hero .lead"); if(lead&&p.heroDescription) lead.textContent=p.heroDescription;
           const slogan=document.querySelector(".brand-slogan"); if(slogan&&p.slogan) slogan.textContent=p.slogan;
           if(p.email){document.querySelectorAll('a[href^="mailto:"]').forEach(a=>{a.href="mailto:"+p.email});document.querySelectorAll(".contact-note").forEach(el=>el.textContent="✦ Atendimento pelo WhatsApp • E-mail: "+p.email)}
-          if(p.whatsapp){const digits=p.whatsapp.replace(/\\D/g,"");document.querySelectorAll('a[href*="wa.me/"]').forEach(a=>a.href="https://wa.me/"+digits)}
+          if(p.whatsapp){const digits=p.whatsapp.replace(/\D/g,"");document.querySelectorAll('a[href*="wa.me/"]').forEach(a=>a.href="https://wa.me/"+digits)}
           if(p.brandName){document.title=p.brandName+" | Tecnologia, criatividade e evolução";document.querySelectorAll(".brand > span:last-child").forEach(el=>{el.childNodes[0].textContent=p.brandName.toUpperCase()+" "})}
         }
       }
