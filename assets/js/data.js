@@ -1,11 +1,15 @@
 window.SITE_DATA = {
  services:[
- {icon:"⌘",name:"Desenvolvimento básico",desc:"Páginas e presenças digitais para começar com uma base bem construída.",items:["Páginas HTML e sites pessoais","Landing pages e portfólios","Formulários e páginas de divulgação","Correções e organização de código"]},
- {icon:"◫",name:"Desenvolvimento intermediário",desc:"Sites e ferramentas com recursos, dados e fluxos de trabalho.",items:["Sites profissionais e lojas virtuais","Cadastros, login e painéis","Integrações com APIs e bancos de dados","Automações e gerenciamento"]},
- {icon:"✳",name:"Desenvolvimento avançado",desc:"Soluções sob medida para necessidades específicas e maior complexidade.",items:["Plataformas e sistemas personalizados","Dashboards e múltiplos usuários","Aplicações web complexas","Jogos e mecânicas personalizadas"]},
- {icon:"◇",name:"Serviços criativos e técnicos",desc:"Apoio em diferentes etapas de um produto digital.",items:["Modelagem 3D e interfaces","Design e consultoria de projetos","Manutenção e otimização","Publicação de projetos"]}
+ {icon:"⌘",name:"Criação de sites",desc:"Presença digital profissional, rápida e adaptada a celulares, tablets e computadores.",items:["Sites institucionais e portfólios","Landing pages e páginas de divulgação","Lojas virtuais e catálogos","Formulários, menus e páginas responsivas"]},
+ {icon:"◫",name:"Sistemas e aplicações",desc:"Ferramentas digitais sob medida para organizar informações e facilitar tarefas.",items:["Sistemas de cadastro e login","Painéis administrativos e dashboards","Aplicações web e gestão de dados","Integração com APIs e bancos de dados"]},
+ {icon:"⚙",name:"Manutenção e suporte",desc:"Cuidados técnicos para manter sites e aplicações organizados, atualizados e funcionando.",items:["Manutenção preventiva e corretiva de sites","Correção de erros e atualização de conteúdo","Otimização de desempenho e responsividade","Backup, migração e configuração de publicação"]},
+ {icon:"◇",name:"Tecnologia e criação",desc:"Apoio em diferentes etapas de produtos digitais, protótipos e experiências.",items:["Modelagem 3D e interfaces","Protótipos, jogos e mecânicas","Automações e integração de serviços","Organização de projetos e consultoria técnica"]},
+ {icon:"⌘",name:"Desenvolvimento web avançado",desc:"Recursos e estruturas para projetos com necessidades específicas.",items:["Front-end e back-end","Arquitetura e estrutura de aplicações","Autenticação e permissões de acesso","Acessibilidade, SEO técnico e testes"]},
+ {icon:"▣",name:"Suporte de informática",desc:"Orientação e serviços de software para o uso cotidiano de computadores.",items:["Instalação e configuração de programas","Atualizações e organização do sistema","Diagnóstico inicial de problemas de software","Orientação sobre segurança digital e cópias de segurança"]}
  ],
- prices:[["Página HTML simples",100],["Landing page",300],["Site institucional",600],["Portfólio profissional",350],["Site com várias páginas",900],["Loja virtual",1500],["Sistema de cadastro",500],["Painel administrativo",800],["Sistema personalizado",2000],["Correção de erros",80],["Modelagem 3D simples",150],["Desenvolvimento de jogo simples",500]],
+ prices:[
+ ["Página HTML simples",100],["Landing page",300],["Site institucional",600],["Portfólio profissional",350],["Site com várias páginas",900],["Loja virtual",1500],["Sistema de cadastro",500],["Painel administrativo",800],["Sistema personalizado",2000],["Manutenção simples de site",100],["Pacote de manutenção mensal",250],["Correção de erros",80],["Otimização de site",180],["Modelagem 3D simples",150],["Desenvolvimento de jogo simples",500],["Configuração e suporte de software",100]
+ ],
  courses:[
  ["HTML do zero ao profissional","Estrutura, semântica, formulários e boas práticas.","Básico","12h","R$ 102,00"],
  ["CSS e criação de interfaces","Layout, responsividade, componentes e animações.","Básico","16h","R$ 102,00"],
