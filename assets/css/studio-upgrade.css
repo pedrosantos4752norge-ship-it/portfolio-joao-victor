@@ -638,3 +638,18 @@ html.reveal-ready .reveal.is-visible{opacity:1;visibility:visible;transform:tran
  .developer-cta-label b{animation:developerGlow 3.2s ease-in-out infinite alternate}
  @keyframes developerGlow{from{filter:drop-shadow(0 0 4px #a879ff55)}to{filter:drop-shadow(0 0 11px #a879ffbb)}}
 }
+
+
+/* Certificados do portfólio */
+.certificates-section{position:relative}
+.certificate-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.certificate-card{position:relative;overflow:hidden;padding:25px;border:1px solid rgba(164,133,255,.24);border-radius:20px;background:linear-gradient(145deg,rgba(34,25,59,.88),rgba(13,12,25,.96));box-shadow:0 16px 45px rgba(0,0,0,.18);transition:transform .25s ease,border-color .25s ease}
+.certificate-card:hover{transform:translateY(-5px);border-color:rgba(164,133,255,.58)}
+.certificate-icon{display:grid;place-items:center;width:44px;height:44px;margin-bottom:20px;border-radius:14px;background:rgba(150,112,255,.16);color:#c7a9ff;font-size:23px}
+.certificate-card>span{font-size:10px;letter-spacing:.13em;color:#a995d9;font-weight:700}
+.certificate-card h3{font-family:'Space Grotesk',sans-serif;font-size:20px;line-height:1.25;margin:12px 0}
+.certificate-card p{font-size:14px;line-height:1.7;color:rgba(239,235,250,.75)}
+.certificate-signature{margin-top:24px;padding-top:13px;border-top:1px solid rgba(255,255,255,.13);font-family:Georgia,serif;font-style:italic;font-size:22px;color:#e5d8ff}
+.certificate-signature small{display:block;margin-top:5px;font-family:'DM Sans',sans-serif;font-style:normal;font-size:11px;letter-spacing:.04em;color:rgba(239,235,250,.6)}
+@media(max-width:850px){.certificate-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.certificate-grid{grid-template-columns:1fr}.certificate-card{padding:22px}}
