@@ -192,3 +192,25 @@ h1,h2,h3,p{overflow-wrap:break-word}
  .course-select{width:100%;min-height:42px}
 }
 @media(prefers-reduced-motion:reduce){.course-item,.course-select{transition:none!important}}
+
+/* Experiência de jogo: movimento elegante, legibilidade primeiro */
+:root{scroll-behavior:smooth}
+body{overflow-x:clip}
+.header{transition:background .3s,border-color .3s,box-shadow .3s}
+.nav a,.footer a,.contact-links a,.mini-link,.price-card>a{transition:color .22s,background .22s,border-color .22s,transform .22s}
+.nav a:hover,.footer a:hover,.contact-links a:hover{transform:translateY(-2px)}
+.btn,.course-select,.plan-select,.nav-cta,.whatsapp-float{transition:transform .22s ease,filter .22s ease,box-shadow .22s ease,background .22s ease}
+.btn:hover,.course-select:hover,.plan-select:hover{transform:translateY(-3px);filter:brightness(1.1);box-shadow:0 12px 32px #8050ed38}
+.btn:active,.course-select:active,.plan-select:active{transform:translateY(0) scale(.98)}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:2px solid #b99aff;outline-offset:4px}
+.type-glow span{background-size:180% auto;animation:studioTextFlow 7s linear infinite}
+@keyframes studioTextFlow{to{background-position:180% center}}
+.motion-in{animation:studioMotionIn .72s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--motion-delay,0ms)}
+@keyframes studioMotionIn{from{opacity:0;transform:translateY(22px);filter:blur(3px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+.hero-art .code-window{animation:studioFloat 7s ease-in-out infinite}
+@keyframes studioFloat{0%,100%{translate:0 0}50%{translate:0 -9px}}
+.service-card,.price-card,.course-item,.plan-card,.showcase-card,.class-card{will-change:transform}
+.scroll-progress{height:2px;background:linear-gradient(90deg,#9868ff,#62c8ff);box-shadow:0 0 12px #9868ff88;transform-origin:left center}
+.click-fireworks{contain:strict}
+@media(max-width:760px){.hero-art .code-window{animation:none}.motion-in{animation-duration:.5s}}
+@media(prefers-reduced-motion:reduce){html,:root{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.motion-in{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}}
