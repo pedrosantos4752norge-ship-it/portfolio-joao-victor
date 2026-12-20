@@ -342,3 +342,19 @@ body{overflow-x:clip}
 @keyframes robotEyeBlink{0%,43%,47%,100%{transform:scaleY(1)}45%{transform:scaleY(.12)}}
 @keyframes robotAntennaGlow{from{filter:brightness(.8);box-shadow:0 0 5px #a98aff}to{filter:brightness(1.5);box-shadow:0 0 15px #a98aff,0 0 22px #69dcff}}
 @media(prefers-reduced-motion:reduce){.room-robot,.mini-leg-left,.mini-leg-right,.mini-arm-left,.mini-arm-right,.mini-head,.mini-head i,.mini-head b,.mini-antenna:after{animation:none!important}}
+
+
+/* Mascote: ciclo mais expressivo, com movimento de corpo, cabeça e braços. */
+.robot-room .room-robot{animation:robotWalkWork 7s ease-in-out infinite,robotBodyBob .72s ease-in-out infinite!important;}
+.robot-room .mini-body{transform-origin:50% 0;animation:robotBodyTilt 2.8s ease-in-out infinite;}
+.robot-room .mini-arm-left{animation:armWorkLeft .78s ease-in-out infinite alternate,robotWave 3.5s ease-in-out infinite!important;}
+.robot-room .mini-arm-right{animation:armWorkRight .62s ease-in-out infinite alternate!important;}
+.robot-room .mini-head{transform-origin:50% 100%;animation:robotHeadTilt 2.9s ease-in-out infinite;}
+.robot-room .mini-head i,.robot-room .mini-head b{animation:robotEyeBlink 4.2s infinite;}
+.robot-room .mini-antenna:after{animation:robotAntennaGlow 1.2s ease-in-out infinite alternate;}
+.robot-room .mini-leg-left{animation:legWalkA .34s ease-in-out infinite alternate!important;}
+.robot-room .mini-leg-right{animation:legWalkB .34s ease-in-out infinite alternate!important;}
+@keyframes robotBodyBob{0%,100%{translate:0 0}50%{translate:0 -3px}}
+@keyframes robotBodyTilt{0%,100%{rotate:0deg}30%{rotate:-3deg}70%{rotate:3deg}}
+@keyframes robotWave{0%,72%,100%{rotate:0deg}82%{rotate:-24deg}91%{rotate:12deg}}
+@media(prefers-reduced-motion:reduce){.robot-room .room-robot,.robot-room .mini-body,.robot-room .mini-arm-left,.robot-room .mini-arm-right,.robot-room .mini-head,.robot-room .mini-head i,.robot-room .mini-head b,.robot-room .mini-antenna:after,.robot-room .mini-leg-left,.robot-room .mini-leg-right{animation:none!important}}
