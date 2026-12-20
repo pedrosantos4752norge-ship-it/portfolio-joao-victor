@@ -265,3 +265,54 @@ body{overflow-x:clip}
 .code-explainer-icon{font:700 25px monospace;color:#7fe4f4}
 @media(max-width:650px){.about-panel{grid-template-columns:1fr;padding:20px}.about-mark{width:76px;height:76px;font-size:26px}.code-explainer{align-items:flex-start;padding:17px}.robot-stage.robot-room{transform:scale(.78);margin-block:-22px}}
 @media(prefers-reduced-motion:reduce){.room-robot,.mini-arm,.desk-screen i,.desk-screen b,.desk-screen em,.room-code,.room-bed{animation:none!important}}
+
+/* Ajustes de carregamento, catálogo e cena do mascote */
+.service-tools{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 18px}
+.service-search{display:flex;align-items:center;gap:10px;width:min(100%,520px);min-height:48px;padding:0 15px;border:1px solid #a78bfa55;border-radius:12px;background:#11101c;box-shadow:0 8px 25px #0002}
+.service-search span{font-size:23px;color:#c4aaff}
+.service-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#fff;font:500 14px var(--font)}
+.service-search input::placeholder{color:#898397}
+.service-count{color:#aaa3b8;font-size:11px}
+.service-pagination{display:flex;align-items:center;justify-content:center;gap:14px;margin:22px 0 0;color:#c9c0dc;font-size:12px}
+.service-pagination button{border:1px solid #a78bfa66;border-radius:9px;padding:10px 14px;background:#8c5be522;color:#eee5ff;font:600 12px var(--font)}
+.service-pagination button:disabled{opacity:.35;cursor:not-allowed}
+.service-grid{align-items:stretch}
+.service-card{min-width:0;display:flex;flex-direction:column}
+.service-card ul{flex:1}
+.service-card .service-price{margin-top:12px;color:#c9afff;font-weight:700}
+.service-card .mini-link{width:max-content;max-width:100%}
+.robot-stage.robot-room{width:min(100%,420px);height:285px;transform:none;margin:12px auto 0}
+.room-bed{left:12px;width:120px}
+.room-desk{right:10px;width:142px}
+.desk-top{width:142px}
+.desk-screen{right:29px}
+.room-robot{left:151px;width:50px;height:108px;transform-origin:50% 100%;animation:robotWalkWork 8s ease-in-out infinite}
+.mini-head{left:9px;width:36px;height:32px}
+.mini-antenna{left:26px}
+.mini-body{left:11px;top:36px;width:33px;height:41px}
+.mini-arm{top:41px;height:32px}
+.mini-arm-left{left:4px}
+.mini-arm-right{right:1px}
+.mini-leg{top:75px;height:27px;transform-origin:top center}
+.mini-leg-left{left:14px;animation:legWalkA .42s ease-in-out infinite alternate}
+.mini-leg-right{right:8px;animation:legWalkB .42s ease-in-out infinite alternate}
+@keyframes robotWalkWork{
+  0%,8%{transform:translateX(0) translateY(0)}
+  18%{transform:translateX(14px) translateY(-2px)}
+  27%{transform:translateX(28px) translateY(0)}
+  34%,55%{transform:translateX(28px) translateY(0)}
+  62%{transform:translateX(14px) translateY(-2px)}
+  72%,100%{transform:translateX(0) translateY(0)}
+}
+@keyframes legWalkA{from{transform:rotate(13deg)}to{transform:rotate(-13deg)}}
+@keyframes legWalkB{from{transform:rotate(-13deg)}to{transform:rotate(13deg)}}
+@media(max-width:650px){
+ .service-tools{align-items:stretch;flex-direction:column}
+ .service-search{width:100%}
+ .service-count{text-align:left}
+ .robot-stage.robot-room{width:min(100%,370px);height:255px;transform:none;margin:0 auto}
+ .room-robot{left:43%;transform-origin:50% 100%}
+}
+@media(prefers-reduced-motion:reduce){
+ .room-robot,.mini-leg-left,.mini-leg-right{animation:none!important}
+}
