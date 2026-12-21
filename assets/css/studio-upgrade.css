@@ -876,3 +876,27 @@ html.reveal-ready .reveal.is-visible{opacity:1;visibility:visible;transform:tran
  .service-option strong{grid-column:1;grid-row:2}
  .service-option a{grid-column:2;grid-row:1 / span 2}
 }
+
+/* Padronização dos botões da Academia e dos planos */
+.course-list .course-select,
+.course-plan-grid .plan-select{
+  appearance:none;
+  -webkit-appearance:none;
+  background:linear-gradient(110deg,#7547c9,#4168c9)!important;
+  border:1px solid #a98aff!important;
+  color:#fff!important;
+  box-shadow:0 7px 20px #0004,0 0 18px #8050ed20;
+}
+.course-list .course-select:hover,
+.course-list .course-select:focus-visible,
+.course-plan-grid .plan-select:hover,
+.course-plan-grid .plan-select:focus-visible{
+  background:linear-gradient(110deg,#8050ed,#4a76f4)!important;
+  border-color:#c7adff!important;
+  color:#fff!important;
+}
+.course-plan-grid .plan-select{
+  min-height:44px;
+  border-radius:9px;
+  font:700 11px/1.4 var(--font);
+}
