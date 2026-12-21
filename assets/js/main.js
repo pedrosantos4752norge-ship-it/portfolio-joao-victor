@@ -1,38 +1,9 @@
 (()=>{"use strict";const d=window.SITE_DATA||{},$=id=>document.getElementById(id),arr=v=>Array.isArray(v)?v:[],txt=v=>String(v??"");const request=(t,n)=>"solicitar.html?tipo="+encodeURIComponent(t)+"&item="+encodeURIComponent(n);const services=[...arr(d.services),...arr(d.extraServices)];const grid=$("service-grid"),search=$("service-search"),count=$("service-count"),pager=$("service-pagination");const serviceGroups=[{name:"Sites e páginas",icon:"⌘",desc:"Sites profissionais, lojas e páginas para apresentar seu negócio.",test:s=>/site|página|blog|portfólio|loja|landing|captura|evento|lançamento|link na bio|currículo|restaurante|barbearia|salão|imobiliária|fotógrafo|artista|comunidade/.test(s)},{name:"Sistemas e aplicações",icon:"◫",desc:"Painéis, ferramentas e sistemas para organizar seu dia a dia.",test:s=>/sistema|painel|dashboard|agenda|controle|gestão|inventário|biblioteca|chamados|reserva|calculadora|lista de tarefas|conversor/.test(s)},{name:"Jogos",icon:"🎮",desc:"Protótipos, mecânicas e interfaces para jogos digitais.",test:s=>/jogo|godot|game|fase|hud|mecânica/.test(s)},{name:"IA e automação",icon:"✧",desc:"Bots, integrações e automações para ganhar tempo.",test:s=>/ia|inteligência artificial|bot|automação|script|api|assistente|chatbot/.test(s)},{name:"Design e modelagem 3D",icon:"◇",desc:"Artes digitais, interfaces e modelos 3D para suas ideias.",test:s=>/design|3d|modelagem|arte|identidade visual|banner|capa|logo|ilustração/.test(s)},{name:"Aulas e mentoria",icon:"▣",desc:"Aprendizado prático em programação e ferramentas digitais.",test:s=>/aula|curso|mentoria|acompanhamento|revisão de código/.test(s)},{name:"Suporte e informática",icon:"⚙",desc:"Ajustes, manutenção e orientação para projetos digitais.",test:s=>/suporte|manutenção|informática|configuração|correção|backup|publicação/.test(s)},{name:"Planejamento",icon:"◎",desc:"Organização de ideias, requisitos e próximos passos.",test:s=>/planejamento|consultoria|requisitos|mvp|documentação|mapa de telas|organização de projeto/.test(s)}];
 let showingAll=false,page=0;const pageSize=10;
 function compactDescription(s){const value=txt(s&&s.desc).trim();if(value)return value;const items=arr(s&&s.items);return items.slice(0,2).join(" • ")||"Serviço digital com escopo combinado antes do início.";}
-function priceNumber(s){return marketTiers(txt(s&&s.name),txt(s&&s.price))[0];}
-function marketTiers(name,raw){
- const n=txt(name).toLocaleLowerCase("pt-BR");
- if(/sites e lojas virtuais/.test(n))return [900,2500,6000];
- if(/sistemas e plataformas|desenvolvimento de software/.test(n))return [1200,3000,6500];
- if(/inteligência artificial/.test(n))return [900,2500,7000];
- if(/automações digitais/.test(n))return [400,900,2500];
- if(/manutenção e suporte/.test(n))return [180,400,900];
- if(/jogos e experiências interativas/.test(n))return [900,1800,4000];
- if(/design digital e modelagem 3d/.test(n))return [250,600,1500];
- if(/informática básica/.test(n))return [65,120,220];
- if(/planejamento de projetos/.test(n))return [150,350,700];
- if(/loja virtual|e-commerce|loja de roupas|catálogo de produtos com filtros/.test(n))return [2000,4500,9000];
- if(/site para (supermercado|indústria|fábrica|imobiliária|construtora|hotel|pousada|agronegócio|empresa de logística|transportadora|advogado|escritório contábil|clínica veterinária)/.test(n))return [1500,3000,6000];
- if(/site para |site institucional|blog profissional|site profissional/.test(n))return [900,1800,3500];
- if(/landing page|página de captura|página de campanha|página de evento|página de lançamento/.test(n))return [900,1500,2500];
- if(/página de link na bio|currículo online|página de faq|perguntas frequentes|política e termos|localização e rotas|página de produto individual|página de serviço individual|página de depoimentos|página de equipe|página de apresentação de equipe/.test(n))return [350,650,1200];
- if(/formulário/.test(n))return [350,650,1200];
- if(/sistema|dashboard|painel|controle de estoque|agenda|reserva|inventário|biblioteca|crud|cadastro|pwa|aplicativo web/.test(n))return [850,1800,3500];
- if(/inteligência artificial|chatbot|bot informativo|assistente com ia|api de ia|agente/.test(n))return [900,2500,7000];
- if(/automação|script|integração|api pública|conversor simples|tratamento de planilhas|backup local/.test(n))return [400,900,2500];
- if(/protótipo de jogo|sobrevivência 2d|jogo de corrida|jogo arcade|jogo educativo|jogo de cartas|quebra-cabeça/.test(n))return [900,1800,4000];
- if(/jogo|godot|hud|mecânica|inimigo|npc|tilemap|fase 2d/.test(n))return [450,900,1800];
- if(/3d|modelagem|render|animação de objeto/.test(n))return [250,600,1500];
- if(/aula|mentoria|acompanhamento|revisão de código/.test(n))return [65,120,220];
- if(/identidade visual/.test(n))return [800,1500,3000];
- if(/design|banner|capa|miniatura|ícone|wireframe|interface|layout|animação css|microinterações|carrossel|galeria/.test(n))return [180,450,1000];
- if(/planejamento|consultoria|requisitos|mvp|documentação|organização de projeto/.test(n))return [150,350,700];
- if(/manutenção|suporte|backup|configuração|correção|publicação|atualização|otimização|seo|responsividade/.test(n))return [180,400,900];
- if(/página|catálogo|cardápio|vitrine digital|blog|portfólio/.test(n))return [450,900,1800];
- return [250,600,1200];
-}
+function priceNumber(s){return parsePrice(s&&s.price)||marketTiers(txt(s&&s.name),txt(s&&s.price))[0];}
+function parsePrice(value){if(typeof value==="number")return Number.isFinite(value)?Math.max(0,value):0;let raw=String(value??"").replace(/[^\d,.-]/g,"");if(raw.includes(","))raw=raw.replace(/\./g,"").replace(",",".");const n=Number(raw);return Number.isFinite(n)?Math.max(0,n):0;}
+function marketTiers(name,raw){const base=parsePrice(raw);const first=base||250;return [first,Math.ceil(first*1.8/5)*5,Math.ceil(first*3.2/5)*5];}
 function priceLabel(value){return "A partir de "+new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0}).format(value);}
 function card(s){const tiers=marketTiers(txt(s.name),txt(s.price));return '<article class="service-card"><span class="service-card-kicker">SOLUÇÃO PERSONALIZÁVEL</span><span class="card-icon">'+txt(s.icon||"✦")+'</span><h3>'+txt(s.name||"Serviço digital")+'</h3><p>'+compactDescription(s)+'</p><div class="service-card-bottom"><div class="service-price">'+priceLabel(tiers[0])+'</div><button class="mini-link service-options-trigger" type="button" data-service-name="'+txt(s.name||"Serviço digital").replace(/"/g,"&quot;")+'" data-service-price="'+txt(s.price||"").replace(/"/g,"&quot;")+'">Ver opções</button></div><button class="btn primary cart-add" type="button" data-name="'+txt(s.name||"Serviço digital").replace(/"/g,"&quot;")+'" data-price="'+tiers[0]+'">Adicionar ao carrinho +</button></article>';}
 function renderPager(total){if(!pager)return;const pages=Math.ceil(total/pageSize);if(pages<=1){pager.innerHTML="";return;}pager.innerHTML='<button class="page-arrow" type="button" data-page="-1" aria-label="Página anterior" '+(page===0?"disabled":"")+'>‹</button><span class="page-status">'+(page+1)+' / '+pages+'</span><button class="page-arrow" type="button" data-page="1" aria-label="Próxima página" '+(page>=pages-1?"disabled":"")+'>›</button>';}
