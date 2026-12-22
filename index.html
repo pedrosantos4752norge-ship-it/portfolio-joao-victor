@@ -9,11 +9,11 @@
 <style>
 :root{color-scheme:dark;--bg:#090812;--panel:rgba(24,20,43,.82);--line:rgba(174,143,255,.2);--violet:#a78bfa;--cyan:#72e4ff}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-body{min-height:100svh;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 85%,#24144b 0,transparent 42%),radial-gradient(ellipse at 12% 10%,#151334 0,transparent 38%),var(--bg);color:#f7f4ff;padding:24px}
+body{min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;overflow-x:hidden;overflow-y:auto;background:radial-gradient(ellipse at 50% 85%,#24144b 0,transparent 42%),radial-gradient(ellipse at 12% 10%,#151334 0,transparent 38%),var(--bg);color:#f7f4ff;padding:clamp(22px,5vh,42px) 18px}
 body:before,body:after{content:"";position:fixed;inset:0;pointer-events:none}
 body:before{opacity:.55;background-image:radial-gradient(1px 1px at 8% 18%,#fff 98%,transparent),radial-gradient(2px 2px at 76% 13%,#b9a5ff 98%,transparent),radial-gradient(1px 1px at 88% 72%,#fff 98%,transparent),radial-gradient(1px 1px at 23% 79%,#8cecff 98%,transparent),radial-gradient(1px 1px at 52% 8%,#fff 98%,transparent),radial-gradient(2px 2px at 39% 61%,#a78bfa 98%,transparent);background-size:310px 260px;animation:twinkle 5s ease-in-out infinite alternate}
 body:after{background:linear-gradient(115deg,transparent 35%,rgba(147,111,255,.045) 50%,transparent 65%);transform:translateX(-100%);animation:scan 9s linear infinite}
-.wrap{position:relative;z-index:1;width:min(100%,560px);text-align:center}
+.wrap{position:relative;z-index:1;width:min(100%,560px);text-align:center;margin:auto}
 .brand{display:inline-flex;align-items:center;gap:10px;margin-bottom:25px;color:#e9e2ff;font-size:12px;font-weight:800;letter-spacing:.22em}
 .brand-mark{display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--line);border-radius:11px;color:var(--violet);font-size:18px;background:#17132a;box-shadow:0 0 24px #8b5cf633}
 .panel{position:relative;padding:clamp(27px,6vw,48px) clamp(22px,6vw,48px) 34px;border:1px solid var(--line);border-radius:25px;background:linear-gradient(145deg,rgba(34,27,58,.91),var(--panel));box-shadow:0 24px 90px #0008,0 0 55px #8b5cf61a;backdrop-filter:blur(14px);overflow:hidden}
@@ -28,16 +28,16 @@ body:after{background:linear-gradient(115deg,transparent 35%,rgba(147,111,255,.0
 .flame{position:absolute;top:67px;left:24px;width:20px;height:45px;background:linear-gradient(#fff6b5,#ffb347 40%,#fb5d73 80%,transparent);clip-path:polygon(15% 0,85% 0,100% 45%,50% 100%,0 45%);transform-origin:top;animation:flame .16s ease-in-out infinite alternate;filter:drop-shadow(0 0 9px #ff9b55)}
 .smoke{position:absolute;bottom:7px;width:9px;height:9px;border-radius:50%;background:#b6a4ff;opacity:0;animation:smoke 2.2s ease-out infinite}.smoke.s1{left:42%;animation-delay:.1s}.smoke.s2{left:55%;animation-delay:.7s}.smoke.s3{left:48%;animation-delay:1.3s}
 .eyebrow{color:#b9a6ff;font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
-h1{margin:13px 0 12px;font-size:clamp(28px,7vw,43px);line-height:1.12;letter-spacing:-.045em}
+h1{margin:13px 0 14px;font-size:clamp(29px,7.5vw,45px);line-height:1.13;letter-spacing:-.045em;text-wrap:balance;text-shadow:0 3px 24px #a78bfa20}
 h1 span{color:#b8a2ff}
-p{max-width:390px;margin:0 auto;color:#bcb7cc;font-size:15px;line-height:1.7}
+p{max-width:390px;margin:0 auto;color:#c9c4d8;font-size:clamp(14px,3.8vw,16px);line-height:1.75;text-wrap:pretty}
 .status{display:inline-flex;align-items:center;gap:9px;margin-top:26px;padding:10px 14px;border:1px solid #a78bfa35;border-radius:999px;background:#a78bfa0d;color:#e4dcff;font-size:11px;font-weight:700;letter-spacing:.08em}
 .dot{width:7px;height:7px;border-radius:50%;background:#8df0c5;box-shadow:0 0 12px #8df0c5;animation:pulse 1.4s infinite}
 .foot{margin-top:20px;color:#777187;font-size:10px;letter-spacing:.1em}
 @keyframes launch{0%,12%{transform:translateY(24px) rotate(-7deg)}48%{transform:translateY(-24px) rotate(4deg)}65%{transform:translateY(-31px) rotate(0)}100%{transform:translateY(24px) rotate(-7deg)}}
 @keyframes flame{to{transform:scaleY(.7) scaleX(.8)}}@keyframes smoke{0%{transform:translate(0,0) scale(.4);opacity:0}20%{opacity:.6}100%{transform:translate(18px,-75px) scale(2.5);opacity:0}}
 @keyframes pulse{50%{opacity:.35;box-shadow:0 0 3px #8df0c5}}@keyframes twinkle{to{opacity:.25}}@keyframes scan{to{transform:translateX(100%)}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important}}
+@media(max-height:680px){body{align-items:flex-start}.wrap{margin:0 auto}.rocket-scene{height:145px}.planet{width:112px;height:112px}.planet:after{top:34px;left:-18px;width:145px;height:34px}}\n@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
