@@ -1,5 +1,5 @@
 (()=>{"use strict";
-const KEY="devitFarseCartV2",OLD_KEY="devitFarseCartV1";
+const KEY="devitFarseCartV2",OLD_KEY="devitFarseCartV1",RETURN_REFRESH_KEY="devitFarseRefreshAfterWhatsApp";
 const money=n=>Number(n||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 const parsePrice=value=>{if(typeof value==="number")return Number.isFinite(value)?Math.max(0,value):0;let s=String(value??"").trim();if(!s)return 0;s=s.replace(/[^0-9,.-]/g,"");if(s.includes(","))s=s.replace(/\./g,"").replace(",",".");const n=Number(s);return Number.isFinite(n)?Math.max(0,n):0;};
 const readRaw=key=>{try{const v=JSON.parse(sessionStorage.getItem(key)||"[]");return Array.isArray(v)?v:[]}catch{return[]}};
@@ -49,6 +49,7 @@ form.addEventListener("submit",event=>{
     link.className="btn primary";
     link.textContent="Abrir WhatsApp para enviar ↗";
     link.addEventListener("click",()=>{
+      try{sessionStorage.setItem(RETURN_REFRESH_KEY,"1")}catch(error){}
       write([]);
       draw();
       panel.querySelector("p").textContent="O carrinho foi esvaziado. Se o WhatsApp abrir, volte para esta aba do site.";
@@ -74,9 +75,22 @@ form.addEventListener("submit",event=>{
   panel.hidden=false;
   panel.scrollIntoView({behavior:"smooth",block:"center"});
 });
+const refreshAfterWhatsApp=()=>{
+  try{
+    if(sessionStorage.getItem(RETURN_REFRESH_KEY)==="1"){
+      sessionStorage.removeItem(RETURN_REFRESH_KEY);
+      window.location.reload();
+      return true;
+    }
+  }catch(error){}
+  return false;
+};
 window.addEventListener("pageshow",()=>{
-  // Redesenha o carrinho ao retornar do WhatsApp, inclusive no Safari/iOS.
-  draw();
+  // Ao voltar do WhatsApp, recarrega uma única vez para recuperar a página.
+  if(!refreshAfterWhatsApp())draw();
+});
+document.addEventListener("visibilitychange",()=>{
+  if(!document.hidden)refreshAfterWhatsApp();
 });
 draw();
 })();
