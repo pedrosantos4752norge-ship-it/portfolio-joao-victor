@@ -1,0 +1,10 @@
+
+/* Redução de movimento e carga visual para a cena final em dispositivos móveis. */
+@media (prefers-reduced-motion: reduce), (max-width: 600px) and (prefers-reduced-motion: no-preference) {
+  .robot-finale .robot-glow, .robot-finale .robot-spark, .robot-finale .robot-caption,
+  .robot-finale .robot, .robot-finale .pet, .robot-finale .room-code,
+  .robot-finale .floating-tag { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+}
