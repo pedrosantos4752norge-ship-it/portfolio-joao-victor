@@ -35,6 +35,27 @@
       },{root:null,rootMargin:"0px 0px -7% 0px",threshold:0.08});
       items.forEach(function(el){observer.observe(el);});
       document.documentElement.classList.add("reveal-ready");
+
+      // Proteção para Safari/iOS: ao restaurar a página pelo histórico (BFCache),
+      // nenhum conteúdo pode continuar invisível caso o IntersectionObserver pause.
+      var revealFallback = window.setTimeout(function(){
+        document.documentElement.classList.remove("reveal-ready");
+        items.forEach(function(el){el.classList.add("is-visible");});
+      }, 2500);
+      window.addEventListener("pageshow", function(event){
+        if(event.persisted){
+          window.clearTimeout(revealFallback);
+          document.documentElement.classList.remove("reveal-ready");
+          items.forEach(function(el){el.classList.add("is-visible");});
+        }
+      });
+      document.addEventListener("visibilitychange", function(){
+        if(!document.hidden && document.documentElement.classList.contains("reveal-ready")){
+          window.clearTimeout(revealFallback);
+          document.documentElement.classList.remove("reveal-ready");
+          items.forEach(function(el){el.classList.add("is-visible");});
+        }
+      });
     }catch(error){
       document.documentElement.classList.remove("reveal-ready");
       items.forEach(function(el){el.classList.add("is-visible");});
