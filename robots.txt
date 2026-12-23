@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /index-improved.html
+Disallow: /index-original-backup.html
+
+Sitemap: https://pedrosantos4752norge-ship-it.github.io/portfolio-joao-victor/sitemap.xml
