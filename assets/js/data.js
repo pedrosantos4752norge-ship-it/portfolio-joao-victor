@@ -1,4 +1,5 @@
-window.SITE_DATA = {\n unavailableCourseDates: [],
+window.SITE_DATA = {
+ unavailableCourseDates: [],
  services:[
   {icon:"⌘",name:"Sites e lojas virtuais",price:"A partir de R$ 450",desc:"Presença digital responsiva, organizada e preparada para apresentar produtos e serviços.",items:["Landing pages e páginas de campanha","Sites institucionais e portfólios","Catálogos e lojas em plataformas prontas","Formulários, SEO básico e otimização mobile"]},
   {icon:"◫",name:"Sistemas e plataformas",price:"A partir de R$ 500",desc:"Ferramentas digitais sob medida para organizar informações e rotinas.",items:["Cadastro e autenticação básica","Painéis e dashboards simples","Gestão de dados e formulários","Protótipos funcionais e documentação"]},
