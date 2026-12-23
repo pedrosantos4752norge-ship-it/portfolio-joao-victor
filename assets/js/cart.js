@@ -35,6 +35,14 @@ window.addEventListener("pageshow",event=>{
       if(step)step.hidden=true;
       const form=page.querySelector("[data-order-form]");
       if(form)form.reset();
+      const cartItems=page.querySelector("[data-cart-items]");
+      if(cartItems)cartItems.replaceChildren();
+      const cartTotal=page.querySelector("[data-cart-total]");
+      if(cartTotal)cartTotal.textContent=money(0);
+      const cartEmpty=page.querySelector("[data-cart-empty]");
+      if(cartEmpty)cartEmpty.hidden=false;
+      const checkout=page.querySelector("[data-cart-checkout]");
+      if(checkout)checkout.disabled=true;
     }
   }
 });
