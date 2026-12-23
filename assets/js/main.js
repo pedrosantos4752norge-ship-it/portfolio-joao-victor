@@ -296,10 +296,7 @@
       details.append(node("p", "", course[1]));
       details.append(node("small", "", text(course[2]) + " • " + text(course[3])));
       details.append(node("strong", "course-price", course[4]));
-      details.append(actionButton("Ver curso e solicitar vaga +", "course-select cart-add", {
-        name: course[0],
-        price: parsePriceValue(course[4])
-      }));
+      details.append((() => { const link = node("a", "course-select", "Consultar datas disponíveis ↗"); link.href = "solicitar.html?tipo=curso&item=" + encodeURIComponent(course[0]); return link; })());
       article.append(details);
       fragment.append(article);
     });
