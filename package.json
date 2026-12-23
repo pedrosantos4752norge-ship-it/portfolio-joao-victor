@@ -1,0 +1,9 @@
+{
+  "name": "devit-farse-portfolio",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Validação local do portfólio Devit Farse",
+  "scripts": {
+    "check": "node --check assets/js/data.js && node --check assets/js/main.js && node --check assets/js/reveal.js && node --check assets/js/cart.js"
+  }
+}
