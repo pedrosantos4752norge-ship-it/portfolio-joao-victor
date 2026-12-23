@@ -59,6 +59,37 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const draw=()=>{const a=read();list.innerHTML=a.map((x,i)=>'<article class="cart-line"><div><b>'+esc(x.name)+'</b><small>'+money(x.price)+' por unidade</small></div><div class="cart-controls"><button type="button" data-minus="'+i+'" aria-label="Diminuir">−</button><span>'+x.qty+'</span><button type="button" data-plus="'+i+'" aria-label="Aumentar">+</button><button type="button" data-remove="'+i+'" class="remove">Remover</button></div><strong>'+money(x.price*x.qty)+'</strong></article>').join("");total.textContent=money(a.reduce((sum,x)=>sum+x.price*x.qty,0));empty.hidden=a.length>0;checkout.disabled=!a.length;root.querySelectorAll("[data-cart-count]").forEach(el=>el.textContent=count(a))};
 list.addEventListener("click",event=>{const b=event.target.closest("button");if(!b)return;const a=read(),i=Number(b.dataset.plus??b.dataset.minus??b.dataset.remove);if(!Number.isInteger(i)||!a[i])return;if(b.dataset.plus!==undefined)a[i].qty=Math.min(99,a[i].qty+1);else if(b.dataset.minus!==undefined){a[i].qty--;if(a[i].qty<=0)a.splice(i,1)}else a.splice(i,1);write(a);draw()});
 checkout.addEventListener("click",()=>{const a=read();if(!a.length)return;const sum=a.reduce((s,x)=>s+x.price*x.qty,0),summary=a.map(x=>x.qty+"x "+x.name+" ("+money(x.price*x.qty)+")").join("\n");root.querySelector("[data-order-summary]").value=summary+"\nTotal estimado: "+money(sum);root.querySelector("[data-checkout-step]").hidden=false;root.querySelector("[data-checkout-step]").scrollIntoView({behavior:"smooth",block:"start"})});
-const form=root.querySelector("[data-order-form]");form.addEventListener("submit",event=>{event.preventDefault();if(!form.reportValidity())return;const a=read(),f=new FormData(form),sum=a.reduce((s,x)=>s+x.price*x.qty,0),lines=a.map(x=>x.qty+"x "+x.name+" - "+money(x.price*x.qty)).join("\n");const msg=["Olá! Vim pelo site Devit Farse e gostaria de conversar sobre esta solicitação de serviços.","","Nome: "+f.get("nome"),"E-mail: "+f.get("email"),"WhatsApp: "+f.get("telefone"),"Itens selecionados:",lines,"Total estimado: "+money(sum),"Detalhes: "+(f.get("detalhes")||"A combinar"),"","Entendo que este é um pedido de orçamento/contato, não um pagamento ou compra confirmada. Gostaria de alinhar escopo, prazo e condições diretamente com o desenvolvedor."].join("\n");const whatsappUrl="https://wa.me/5566992663303?text="+encodeURIComponent(msg);write([]);draw();try{sessionStorage.setItem(EXIT_KEY,"1");}catch(error){}window.location.assign(whatsappUrl);});
+const form=root.querySelector("[data-order-form]");form.addEventListener("submit",event=>{event.preventDefault();if(!form.reportValidity())return;const a=read(),f=new FormData(form),sum=a.reduce((s,x)=>s+x.price*x.qty,0),lines=a.map(x=>x.qty+"x "+x.name+" - "+money(x.price*x.qty)).join("\n");const msg=["Olá! Vim pelo site Devit Farse e gostaria de conversar sobre esta solicitação de serviços.","","Nome: "+f.get("nome"),"E-mail: "+f.get("email"),"WhatsApp: "+f.get("telefone"),"Itens selecionados:",lines,"Total estimado: "+money(sum),"Detalhes: "+(f.get("detalhes")||"A combinar"),"","Entendo que este é um pedido de orçamento/contato, não um pagamento ou compra confirmada. Gostaria de alinhar escopo, prazo e condições diretamente com o desenvolvedor."].join("\n");const shareText="Enviar para o desenvolvedor no WhatsApp: (66) 99266-3303\\n\\n"+msg;
+const showShareFallback=()=>{
+  const step=root.querySelector("[data-checkout-step]");
+  let panel=root.querySelector("[data-share-fallback]");
+  if(!panel){
+    panel=document.createElement("div");
+    panel.dataset.shareFallback="";
+    panel.className="cart-note full";
+    panel.style.cssText="display:grid;gap:12px;margin-top:16px;padding:16px;border:1px solid #9872e766;border-radius:14px";
+    const info=document.createElement("p");
+    info.textContent="Este navegador não permite abrir o compartilhamento diretamente. Copie a mensagem e envie pelo WhatsApp para (66) 99266-3303.";
+    const copy=document.createElement("button");
+    copy.type="button";copy.className="btn primary";copy.textContent="Copiar solicitação";
+    copy.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(shareText);copy.textContent="Mensagem copiada ✓";}catch(error){const area=document.createElement("textarea");area.value=shareText;area.style.position="fixed";area.style.opacity="0";document.body.appendChild(area);area.select();try{document.execCommand("copy");copy.textContent="Mensagem copiada ✓";}catch(e){copy.textContent="Selecione e copie a mensagem acima";}area.remove();}});
+    const message=document.createElement("textarea");
+    message.readOnly=true;message.value=shareText;message.rows=8;message.style.cssText="width:100%;box-sizing:border-box;background:#0b0a13;color:#fff;border:1px solid #ffffff24;border-radius:10px;padding:12px";
+    panel.append(info,message,copy);step.appendChild(panel);
+  }
+  panel.hidden=false;
+};
+if(typeof navigator.share==="function"){
+  try{
+    await navigator.share({title:"Solicitação Devit Farse",text:shareText});
+    write([]);draw();
+    const note=root.querySelector("[data-checkout-step]");
+    const status=document.createElement("p");status.setAttribute("role","status");status.textContent="Compartilhamento concluído. O carrinho foi esvaziado.";note.appendChild(status);
+  }catch(error){
+    if(error&&error.name!=="AbortError")showShareFallback();
+  }
+}else{
+  showShareFallback();
+}});
 draw();
 })();
