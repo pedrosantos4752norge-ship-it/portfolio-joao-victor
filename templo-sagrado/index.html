@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#12090d">
+<title>Templo Sagrado | Tiragens de Cartas</title>
+<style>
+:root{--bg:#10090d;--panel:#1a1014;--wine:#8d1727;--gold:#d7b879;--muted:#c8b9ae}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#3a111c 0,transparent 48%),var(--bg);color:#f8eee3;font-family:Georgia,serif}
+header{text-align:center;padding:46px 18px 30px;border-bottom:1px solid #68404a}
+.sig{color:var(--gold);letter-spacing:.35em;font-size:12px}.moon{font-size:32px;color:var(--gold);margin:12px}
+h1{font-size:clamp(38px,8vw,66px);margin:8px 0;color:var(--gold);font-weight:500;letter-spacing:.04em}
+header p{font:14px Arial,sans-serif;color:var(--muted);letter-spacing:.08em}
+main{max-width:1050px;margin:auto;padding:28px 16px 60px}
+.intro{text-align:center;max-width:650px;margin:0 auto 30px}.intro h2{color:var(--gold);font-weight:500;font-size:28px}.intro p{color:var(--muted);font:15px/1.7 Arial,sans-serif}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:15px}
+.card{background:linear-gradient(145deg,#211319,#120d10);border:1px solid #79505a;border-radius:14px;padding:20px;box-shadow:0 12px 30px #0006;display:flex;flex-direction:column;min-height:220px}
+.symbol{font-size:30px;color:var(--gold)}.card h3{font-size:20px;margin:12px 0 7px;color:#f2d9a5}.card p{font:13px/1.5 Arial,sans-serif;color:var(--muted);flex:1}.price{font:bold 21px Arial,sans-serif;color:#fff;margin:10px 0 14px}
+button,.whats{border:1px solid var(--gold);background:linear-gradient(90deg,#761626,#a32334);color:white;padding:12px 16px;border-radius:8px;font-weight:bold;text-decoration:none;text-align:center;cursor:pointer}
+button:hover,.whats:hover{filter:brightness(1.18)}
+.section{margin-top:48px;text-align:center}.section h2{color:var(--gold);font-size:27px;font-weight:500}
+.spread{display:flex;justify-content:center;gap:12px;margin:20px auto;max-width:440px}
+.tarot{width:105px;height:165px;border:1px solid var(--gold);border-radius:9px;background:radial-gradient(circle,#5d1b2b,#130b10 70%);display:grid;place-items:center;color:var(--gold);font-size:34px;box-shadow:0 8px 22px #0008;cursor:pointer;transition:.35s;position:relative}
+.tarot small{position:absolute;bottom:12px;font:10px Arial,sans-serif;letter-spacing:2px}.tarot.flipped{transform:rotateY(180deg);background:linear-gradient(145deg,#d6b878,#7e1828);color:#210d12}
+#reading{color:var(--muted);font:14px/1.6 Arial,sans-serif;min-height:48px;max-width:550px;margin:12px auto}
+footer{text-align:center;padding:30px 15px;border-top:1px solid #68404a;color:var(--muted);font:12px Arial,sans-serif}
+.note{font:12px/1.5 Arial,sans-serif;color:#a9958b;margin-top:18px}
+@media(max-width:420px){.tarot{width:88px;height:145px}.spread{gap:8px}}
+</style>
+</head>
+<body>
+<header><div class="sig">✦ SABEDORIA • INTUIÇÃO • CAMINHOS ✦</div><div class="moon">☾ ✧ ☽</div><h1>Templo Sagrado</h1><p>TIRAGENS DE CARTAS &amp; CONSULTAS</p></header>
+<main>
+<section class="intro"><h2>Encontre um momento para refletir</h2><p>Escolha uma consulta e conheça as opções de atendimento. As cartas abaixo oferecem uma experiência simbólica e interativa, para reflexão e entretenimento.</p></section>
+<section class="grid" aria-label="Consultas disponíveis">
+<article class="card"><div class="symbol">♡</div><h3>Templo de Afrodite</h3><p>Tiragem do amor: sentimentos, união, reconciliação e caminhos afetivos.</p><div class="price">R$ 65</div><button onclick="book('Templo de Afrodite — R$ 65')">Agendar consulta</button></article>
+<article class="card"><div class="symbol">♜</div><h3>Templo do Diabo</h3><p>Tiragem do oculto: verdades ocultas, forças e obstáculos.</p><div class="price">R$ 80</div><button onclick="book('Templo do Diabo — R$ 80')">Agendar consulta</button></article>
+<article class="card"><div class="symbol">✥</div><h3>Templo dos Caminhos</h3><p>Tiragem geral completa: visão das áreas espiritual, saúde e destino.</p><div class="price">R$ 110</div><button onclick="book('Templo dos Caminhos — R$ 110')">Agendar consulta</button></article>
+<article class="card"><div class="symbol">☀</div><h3>Templo da Fortuna</h3><p>Tiragem profissional e financeira: carreira, negócios e prosperidade.</p><div class="price">R$ 70</div><button onclick="book('Templo da Fortuna — R$ 70')">Agendar consulta</button></article>
+<article class="card"><div class="symbol">◉</div><h3>Tiragem anual do templo</h3><p>Mandala dos 12 meses: direcionamento mês a mês para o seu ano.</p><div class="price">R$ 150</div><button onclick="book('Tiragem anual do templo — R$ 150')">Agendar consulta</button></article>
+<article class="card"><div class="symbol">✧</div><h3>Tiragem rápida</h3><p>Três cartas ou uma pergunta objetiva para uma orientação breve.</p><div class="price">R$ 35</div><button onclick="book('Tiragem rápida — R$ 35')">Agendar consulta</button></article>
+<article class="card"><div class="symbol">☽</div><h3>Pergunta objetiva</h3><p>Uma pergunta de sim ou não para reflexão sobre uma dúvida pontual.</p><div class="price">R$ 20</div><button onclick="book('Pergunta objetiva — R$ 20')">Agendar consulta</button></article>
+</section>
+<section class="section"><h2>Escolha uma carta</h2><p style="font:14px Arial,sans-serif;color:var(--muted)">Toque em uma das cartas para revelar uma mensagem simbólica.</p>
+<div class="spread"><button class="tarot" onclick="reveal(this,0)" aria-label="Revelar carta um">☾<small>TOQUE</small></button><button class="tarot" onclick="reveal(this,1)" aria-label="Revelar carta dois">✧<small>TOQUE</small></button><button class="tarot" onclick="reveal(this,2)" aria-label="Revelar carta três">☼<small>TOQUE</small></button></div><div id="reading" aria-live="polite">Sua carta aguarda. Esta dinâmica é apenas simbólica e recreativa.</div><button onclick="resetCards()">Embaralhar novamente</button></section>
+<section class="section"><h2>Agende sua consulta</h2><p style="font:14px Arial,sans-serif;color:var(--muted);margin-bottom:20px">Atendimento online e presencial • Agendamentos pelo WhatsApp</p><a class="whats" href="https://wa.me/5566996323229?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20consulta%20no%20Templo%20Sagrado." target="_blank" rel="noopener">☏ Falar com Isabelly pelo WhatsApp</a><p class="note">As leituras são oferecidas como prática espiritual e de entretenimento; não substituem orientação médica, psicológica, jurídica ou financeira.</p></section>
+</main><footer>☾ TEMPLO SAGRADO ☽<br><br>Um espaço de acolhimento, simbolismo e reflexão.</footer>
+<script>
+const messages=[["A Estrela","Renovação, esperança e confiança no caminho."],["A Lua","Escute sua intuição e reserve tempo para compreender o que sente."],["O Sol","Clareza, vitalidade e reconhecimento das pequenas conquistas."],["A Imperatriz","Criatividade, cuidado e crescimento."],["A Temperança","Paciência, equilíbrio e harmonia entre diferentes aspectos."],["O Mundo","Conclusão de um ciclo e abertura para novas possibilidades."]];
+function reveal(el){if(el.classList.contains('flipped'))return;const m=messages[Math.floor(Math.random()*messages.length)];el.classList.add('flipped');el.innerHTML='✦<small>'+m[0].toUpperCase()+'</small>';document.getElementById('reading').textContent=m[0]+' — '+m[1]+' (mensagem simbólica, para reflexão).'}
+function resetCards(){document.querySelectorAll('.tarot').forEach((el,i)=>{el.classList.remove('flipped');el.innerHTML=['☾','✧','☼'][i]+'<small>TOQUE</small>'});document.getElementById('reading').textContent='As cartas foram embaralhadas. Escolha uma novamente.'}
+function book(service){const msg='Olá, Isabelly! Gostaria de agendar: '+service+'. Pode me informar os horários disponíveis?';window.open('https://wa.me/5566996323229?text='+encodeURIComponent(msg),'_blank','noopener')}
+</script>
+</body></html>
